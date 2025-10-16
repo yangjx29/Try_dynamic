@@ -1,0 +1,785 @@
+{
+  "category_stats": {
+    "Black-and-tan Coonhound": {
+      "n": 5,
+      "m": 2
+    },
+    "Gordon Setter": {
+      "n": 11,
+      "m": 10
+    },
+    "Rottweiler": {
+      "n": 14,
+      "m": 14
+    },
+    "Flat-coated Retriever": {
+      "n": 5,
+      "m": 4
+    },
+    "Staffordshire Bullterrier": {
+      "n": 4,
+      "m": 2
+    },
+    "Boston Bull": {
+      "n": 5,
+      "m": 0
+    },
+    "Sealyham Terrier": {
+      "n": 17,
+      "m": 17
+    },
+    "Boxer": {
+      "n": 16,
+      "m": 16
+    },
+    "Yorkshire Terrier": {
+      "n": 20,
+      "m": 19
+    },
+    "Dandi Dinmont": {
+      "n": 7,
+      "m": 2
+    },
+    "Cairn": {
+      "n": 4,
+      "m": 3
+    },
+    "Lhasa": {
+      "n": 4,
+      "m": 2
+    },
+    "Toy Poodle": {
+      "n": 7,
+      "m": 7
+    },
+    "Maltese Dog": {
+      "n": 12,
+      "m": 9
+    },
+    "Basset Hound": {
+      "n": 18,
+      "m": 17
+    },
+    "Beagle": {
+      "n": 15,
+      "m": 13
+    },
+    "French Bulldog": {
+      "n": 19,
+      "m": 15
+    },
+    "Briard": {
+      "n": 17,
+      "m": 15
+    },
+    "Afghan Hound": {
+      "n": 10,
+      "m": 7
+    },
+    "Newfoundland": {
+      "n": 12,
+      "m": 11
+    },
+    "American Staffordshire Terrier": {
+      "n": 16,
+      "m": 16
+    },
+    "Norwich Terrier": {
+      "n": 21,
+      "m": 19
+    },
+    "Silky Terrier": {
+      "n": 16,
+      "m": 14
+    },
+    "Toy Terrier": {
+      "n": 12,
+      "m": 9
+    },
+    "Miniature Pinscher": {
+      "n": 16,
+      "m": 12
+    },
+    "Dhole": {
+      "n": 8,
+      "m": 7
+    },
+    "Schipperke": {
+      "n": 7,
+      "m": 7
+    },
+    "Eskimo Dog": {
+      "n": 4,
+      "m": 0
+    },
+    "Komondor": {
+      "n": 17,
+      "m": 15
+    },
+    "Shetland Sheepdog": {
+      "n": 6,
+      "m": 4
+    },
+    "Pembroke": {
+      "n": 5,
+      "m": 3
+    },
+    "Chow": {
+      "n": 4,
+      "m": 4
+    },
+    "Cardigan": {
+      "n": 4,
+      "m": 0
+    },
+    "Chesapeake Bay Retriever": {
+      "n": 10,
+      "m": 9
+    },
+    "Mexican Hairless": {
+      "n": 5,
+      "m": 3
+    },
+    "Pekinese": {
+      "n": 5,
+      "m": 5
+    },
+    "Saluki": {
+      "n": 19,
+      "m": 18
+    },
+    "Great Dane": {
+      "n": 15,
+      "m": 11
+    },
+    "Pug": {
+      "n": 12,
+      "m": 11
+    },
+    "Irish Setter": {
+      "n": 12,
+      "m": 8
+    },
+    "Brittany": {
+      "n": 5,
+      "m": 5
+    },
+    "English Springer Spaniel": {
+      "n": 14,
+      "m": 10
+    },
+    "Collie": {
+      "n": 10,
+      "m": 6
+    },
+    "German Short-haired Pointer": {
+      "n": 8,
+      "m": 8
+    },
+    "Golden Retriever": {
+      "n": 12,
+      "m": 12
+    },
+    "Labrador Retriever": {
+      "n": 17,
+      "m": 17
+    },
+    "Chihuaha": {
+      "n": 4,
+      "m": 2
+    },
+    "Malinois": {
+      "n": 5,
+      "m": 3
+    },
+    "German Shepard": {
+      "n": 5,
+      "m": 2
+    },
+    "Scotch Terrier": {
+      "n": 5,
+      "m": 2
+    },
+    "Greater Swiss Mountain Dog": {
+      "n": 16,
+      "m": 15
+    },
+    "EntleBucher": {
+      "n": 9,
+      "m": 6
+    },
+    "Bernese Mountain Dog": {
+      "n": 19,
+      "m": 18
+    },
+    "Standard Schnauzer": {
+      "n": 9,
+      "m": 4
+    },
+    "Airedale": {
+      "n": 10,
+      "m": 8
+    },
+    "Wirehaired Fox Terrier": {
+      "n": 4,
+      "m": 4
+    },
+    "Miniature Schnauzer": {
+      "n": 16,
+      "m": 15
+    },
+    "Shih-Tzu": {
+      "n": 5,
+      "m": 1
+    },
+    "Australian Terrier": {
+      "n": 9,
+      "m": 9
+    },
+    "Irish Terrier": {
+      "n": 13,
+      "m": 12
+    },
+    "Blenheim Spaniel": {
+      "n": 4,
+      "m": 2
+    },
+    "Welsh Springer Spaniel": {
+      "n": 10,
+      "m": 7
+    },
+    "Cocker Spaniel": {
+      "n": 10,
+      "m": 6
+    },
+    "Standard Poodle": {
+      "n": 22,
+      "m": 20
+    },
+    "Appenzeller": {
+      "n": 4,
+      "m": 0
+    },
+    "Vizsla": {
+      "n": 9,
+      "m": 9
+    },
+    "Redbone": {
+      "n": 7,
+      "m": 0
+    },
+    "Bloodhound": {
+      "n": 10,
+      "m": 9
+    },
+    "African Hunting Dog": {
+      "n": 6,
+      "m": 6
+    },
+    "Weimaraner": {
+      "n": 15,
+      "m": 14
+    },
+    "Rhodesian Ridgeback": {
+      "n": 17,
+      "m": 16
+    },
+    "Dingo": {
+      "n": 9,
+      "m": 5
+    },
+    "Norfolk Terrier": {
+      "n": 6,
+      "m": 5
+    },
+    "Miniature Poodle": {
+      "n": 4,
+      "m": 3
+    },
+    "Doberman": {
+      "n": 8,
+      "m": 7
+    },
+    "Italian Greyhound": {
+      "n": 14,
+      "m": 14
+    },
+    "Groenendael": {
+      "n": 10,
+      "m": 4
+    },
+    "Kelpie": {
+      "n": 8,
+      "m": 4
+    },
+    "Tibetan Terrier": {
+      "n": 6,
+      "m": 4
+    },
+    "Pomeranian": {
+      "n": 12,
+      "m": 11
+    },
+    "Papillon": {
+      "n": 12,
+      "m": 12
+    },
+    "Affenpinscher": {
+      "n": 10,
+      "m": 6
+    },
+    "Bouvier des Flandres": {
+      "n": 13,
+      "m": 9
+    },
+    "Kerry Blue Terrier": {
+      "n": 12,
+      "m": 10
+    },
+    "Otterhound": {
+      "n": 10,
+      "m": 7
+    },
+    "Irish Wolfhound": {
+      "n": 20,
+      "m": 19
+    },
+    "Scottish Deerhound": {
+      "n": 10,
+      "m": 10
+    },
+    "Siberian Husky": {
+      "n": 20,
+      "m": 18
+    },
+    "Malamute": {
+      "n": 4,
+      "m": 0
+    },
+    "Bluetick": {
+      "n": 6,
+      "m": 1
+    },
+    "English Setter": {
+      "n": 11,
+      "m": 10
+    },
+    "Borzoi": {
+      "n": 11,
+      "m": 11
+    },
+    "Norwegian Elkhound": {
+      "n": 10,
+      "m": 9
+    },
+    "Irish Water Spaniel": {
+      "n": 4,
+      "m": 2
+    },
+    "Old English Sheepdog": {
+      "n": 12,
+      "m": 11
+    },
+    "Samoyed": {
+      "n": 13,
+      "m": 12
+    },
+    "Ibizian Hound": {
+      "n": 4,
+      "m": 1
+    },
+    "Basenji": {
+      "n": 10,
+      "m": 7
+    },
+    "Bedlington Terrier": {
+      "n": 8,
+      "m": 8
+    },
+    "English Foxhound": {
+      "n": 5,
+      "m": 3
+    },
+    "Keeshond": {
+      "n": 15,
+      "m": 15
+    },
+    "Walker Hound": {
+      "n": 4,
+      "m": 1
+    },
+    "Great Pyrenees": {
+      "n": 13,
+      "m": 11
+    },
+    "Giant Schnauzer": {
+      "n": 8,
+      "m": 6
+    },
+    "Border Terrier": {
+      "n": 15,
+      "m": 14
+    },
+    "Soft-coated Wheaten Terrier": {
+      "n": 14,
+      "m": 11
+    },
+    "Kuvasz": {
+      "n": 13,
+      "m": 10
+    },
+    "Brabancon Griffon": {
+      "n": 7,
+      "m": 6
+    },
+    "Saint Bernard": {
+      "n": 11,
+      "m": 11
+    },
+    "Japanese Spaniel": {
+      "n": 5,
+      "m": 0
+    },
+    "Lakeland Terrier": {
+      "n": 6,
+      "m": 6
+    },
+    "Bull Mastiff": {
+      "n": 4,
+      "m": 3
+    },
+    "West Highland White Terrier": {
+      "n": 16,
+      "m": 15
+    },
+    "Sussex Spaniel": {
+      "n": 10,
+      "m": 10
+    },
+    "Clumber": {
+      "n": 4,
+      "m": 0
+    },
+    "Leonberg": {
+      "n": 6,
+      "m": 6
+    },
+    "Whippet": {
+      "n": 9,
+      "m": 5
+    },
+    "Curly-coater Retriever": {
+      "n": 4,
+      "m": 2
+    },
+    "Tibetan Mastiff": {
+      "n": 4,
+      "m": 0
+    },
+    "Black and Tan Coonhound": {
+      "n": 15,
+      "m": 15
+    },
+    "Boston Terrier": {
+      "n": 15,
+      "m": 15
+    },
+    "Bichon Frise": {
+      "n": 5,
+      "m": 5
+    },
+    "Chihuahua": {
+      "n": 15,
+      "m": 14
+    },
+    "Shetland Sheepdog (Sheltie)": {
+      "n": 9,
+      "m": 9
+    },
+    "Pembroke Welsh Corgi": {
+      "n": 16,
+      "m": 16
+    },
+    "Pekingese": {
+      "n": 11,
+      "m": 11
+    },
+    "Springer Spaniel": {
+      "n": 4,
+      "m": 4
+    },
+    "German Shepherd": {
+      "n": 16,
+      "m": 16
+    },
+    "Scottish Terrier": {
+      "n": 13,
+      "m": 13
+    },
+    "Shih Tzu": {
+      "n": 16,
+      "m": 16
+    },
+    "Doberman Pinscher": {
+      "n": 8,
+      "m": 8
+    },
+    "Redbone Coonhound": {
+      "n": 12,
+      "m": 12
+    },
+    "Airedale Terrier": {
+      "n": 11,
+      "m": 11
+    },
+    "Husky": {
+      "n": 2,
+      "m": 2
+    },
+    "Bluetick Coonhound": {
+      "n": 12,
+      "m": 12
+    },
+    "Brussels Griffon": {
+      "n": 9,
+      "m": 9
+    },
+    "Japanese Chin": {
+      "n": 14,
+      "m": 14
+    },
+    "Soft Coated Wheaten Terrier": {
+      "n": 7,
+      "m": 7
+    },
+    "Rough Collie": {
+      "n": 4,
+      "m": 4
+    },
+    "Border Collie": {
+      "n": 11,
+      "m": 11
+    },
+    "Cavalier King Charles Spaniel": {
+      "n": 9,
+      "m": 9
+    },
+    "Curly-Coated Retriever": {
+      "n": 7,
+      "m": 7
+    },
+    "Mastiff": {
+      "n": 1,
+      "m": 1
+    },
+    "Belgian Malinois": {
+      "n": 6,
+      "m": 6
+    },
+    "American Cocker Spaniel": {
+      "n": 3,
+      "m": 3
+    },
+    "Chow Chow": {
+      "n": 10,
+      "m": 10
+    },
+    "Clumber Spaniel": {
+      "n": 8,
+      "m": 8
+    },
+    "Dandie Dinmont Terrier": {
+      "n": 8,
+      "m": 8
+    },
+    "Brittany Spaniel": {
+      "n": 9,
+      "m": 9
+    },
+    "Mixed Breed": {
+      "n": 1,
+      "m": 1
+    },
+    "Scottish Terrier and Bouvier des Flandres": {
+      "n": 1,
+      "m": 1
+    },
+    "Bullmastiff": {
+      "n": 6,
+      "m": 6
+    },
+    "Australian Cattle Dog (Kelpie)": {
+      "n": 2,
+      "m": 2
+    },
+    "Leonberger": {
+      "n": 5,
+      "m": 5
+    },
+    "Greyhound": {
+      "n": 3,
+      "m": 3
+    },
+    "Flat-Coated Retriever": {
+      "n": 3,
+      "m": 3
+    },
+    "Cairn Terrier": {
+      "n": 8,
+      "m": 8
+    },
+    "Rat Terrier": {
+      "n": 5,
+      "m": 5
+    },
+    "Entlebucher Sennenhund": {
+      "n": 3,
+      "m": 3
+    },
+    "German Shorthaired Pointer": {
+      "n": 1,
+      "m": 1
+    },
+    "Appenzeller Sennenhund": {
+      "n": 1,
+      "m": 1
+    },
+    "Chinese Crested": {
+      "n": 3,
+      "m": 3
+    },
+    "Xoloitzcuintli": {
+      "n": 2,
+      "m": 2
+    },
+    "Belgian Shepherd Tervuren": {
+      "n": 4,
+      "m": 4
+    },
+    "Shiba Inu": {
+      "n": 1,
+      "m": 1
+    },
+    "Portuguese Water Dog": {
+      "n": 1,
+      "m": 1
+    },
+    "Soft-Coated Wheaten Terrier": {
+      "n": 1,
+      "m": 1
+    },
+    "Ibizan Hound": {
+      "n": 7,
+      "m": 7
+    },
+    "Wire Fox Terrier": {
+      "n": 3,
+      "m": 3
+    },
+    "Black Russian Terrier": {
+      "n": 1,
+      "m": 1
+    },
+    "Soft Coated Wheaten Terrier (Wheaten)": {
+      "n": 1,
+      "m": 1
+    },
+    "West Highland White Terrier (Westie)": {
+      "n": 4,
+      "m": 4
+    },
+    "Alaskan Malamute": {
+      "n": 1,
+      "m": 1
+    },
+    "Foxhound": {
+      "n": 1,
+      "m": 1
+    },
+    "Coonhound": {
+      "n": 2,
+      "m": 2
+    },
+    "Red Fox": {
+      "n": 1,
+      "m": 1
+    },
+    "Staffordshire Bull Terrier": {
+      "n": 1,
+      "m": 1
+    },
+    "Staffordshire Bull Terrier (Staffie)": {
+      "n": 1,
+      "m": 1
+    },
+    "Australian Cattle Dog": {
+      "n": 1,
+      "m": 1
+    },
+    "Chocolate Labrador Retriever": {
+      "n": 1,
+      "m": 1
+    },
+    "Setter": {
+      "n": 1,
+      "m": 1
+    },
+    "Australian Shepherd": {
+      "n": 1,
+      "m": 1
+    },
+    "Mixed-Breed Dog": {
+      "n": 1,
+      "m": 1
+    },
+    "African Wild Dog (Lycaon pictus)": {
+      "n": 5,
+      "m": 5
+    },
+    "Poodle": {
+      "n": 14,
+      "m": 14
+    },
+    "Mexican Hairless (Xoloitzcuintli)": {
+      "n": 1,
+      "m": 1
+    },
+    "Belgian Shepherd (Groenendael)": {
+      "n": 4,
+      "m": 4
+    },
+    "Italian Greyhound and Dachshund Mix": {
+      "n": 2,
+      "m": 2
+    },
+    "Cardigan Welsh Corgi": {
+      "n": 3,
+      "m": 3
+    },
+    "Bergamasco Shepherd": {
+      "n": 1,
+      "m": 1
+    },
+    "Bearded Collie": {
+      "n": 2,
+      "m": 2
+    },
+    "Smooth Collie": {
+      "n": 1,
+      "m": 1
+    },
+    "Welsh Terrier": {
+      "n": 1,
+      "m": 1
+    },
+    "English Mastiff": {
+      "n": 1,
+      "m": 1
+    },
+    "Havanese": {
+      "n": 1,
+      "m": 1
+    }
+  },
+  "total_predictions": 1596
+}

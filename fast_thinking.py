@@ -178,7 +178,7 @@ class FastThinking:
         
     def image_to_image_retrieval(self, query_image_path: str, top_k: int = 5, use_tree: bool = False) -> Tuple[str, float, List[Tuple[str, float]]]:
         """
-        图像到图像检索（支持树状知识库）
+        图像到图像检索
         
         Args:
             query_image_path: 查询图像路径
@@ -188,15 +188,21 @@ class FastThinking:
         Returns:
             Tuple[str, float, List[Tuple[str, float]]]: (最佳匹配类别, 最高相似度, 所有结果)
         """
-        if use_tree and hasattr(self.kb_builder, 'tree_knowledge_base') and self.kb_builder.tree_knowledge_base:
-            # 使用分层检索（全局+树状）
-            results = self.kb_builder.hierarchical_retrieval(query_image_path, top_k)
-            # 转换格式以保持兼容性
-            formatted_results = [(category, score) for category, score, _ in results]
-        else:
-            # 使用传统全局检索
-            results = self.kb_builder.image_retrieval(query_image_path, top_k)
-            formatted_results = results
+        results = self.kb_builder.image_retrieval(query_image_path, top_k)
+        formatted_results = results
+        
+        if not formatted_results:
+            return "unknown", 0.0, []
+        
+        best_category, best_score = formatted_results[0]
+        return best_category, best_score, formatted_results
+    
+    def image_to_image_retrieval_codebook(self, query_image_path: str, top_k: int = 5, use_tree: bool = False) -> Tuple[str, float, List[Tuple[str, float]]]:
+        """
+        用codebook去检索
+        """
+        results = self.kb_builder.image_retrieval(query_image_path, top_k)
+        formatted_results = results
         
         if not formatted_results:
             return "unknown", 0.0, []
@@ -218,6 +224,10 @@ class FastThinking:
         """
         # 使用CLIP提取图像特征，然后与文本知识库比较
         query_img_feat = self.kb_builder.retrieval.extract_image_feat(query_image_path)
+
+        # 测试模态对齐了没
+        # patch_feat = self.kb_builder.retrieval.extract_patch_features(query_image_path)
+        # query_img_feat = self.kb_builder.caculate_image_feature_with_codebook(patch_feat)
         
         # 计算与文本知识库的相似度
         similarities = []
@@ -236,6 +246,21 @@ class FastThinking:
         best_category, best_score = results[0]
         return best_category, best_score, results
     
+    def image_to_text_retrieval_patch(self, query_image_path, top_k= 5):
+        patch_feat = self.kb_builder.retrieval.extract_patch_features(query_image_path)
+        img_feat = self.kb_builder.caculate_image_feature_with_codebook(patch_feat)
+        visual_proj_matrix = self.kb_builder.retrieval.clip_model.visual_projection.weight.T.detach().cpu().numpy()
+        img_feat = img_feat @ visual_proj_matrix
+        img_text_similarities = []
+        for category, text_feat in self.kb_builder.text_knowledge_base.items():
+            sim = np.dot(img_feat, text_feat)
+            img_text_similarities.append((category, sim))
+        img_text_similarities.sort(key=lambda x: x[1], reverse=True)
+        img_text_results = img_text_similarities[:top_k]
+        best_category, best_score = img_text_results[0]
+        return best_category, best_score, img_text_results
+    
+
     def normalize_scores(self, img_results: List[Tuple[str, float]], 
                         text_results: List[Tuple[str, float]]) -> Tuple[Dict[str, float], Dict[str, float]]:
         """
@@ -380,7 +405,7 @@ class FastThinking:
                 best_cat = c
                 best_prob = float(p)
 
-        print(f"LCB候选: {[(c, round(lcb_per_cat[c],4)) for c in cats]}; 选择: {best_cat} (LCB={best_lcb:.4f}, prob={best_prob:.4f})")
+        # print(f"LCB候选: {[(c, round(lcb_per_cat[c],4)) for c in cats]}; 选择: {best_cat} (LCB={best_lcb:.4f}, prob={best_prob:.4f})")
 
         # —— 早期接受：高置信+大margin，且一致性良好（避免全部进入慢思考）——
         p1 = float(probs[0]) if probs.size > 0 else (fused_top1_prob or 0.0)
@@ -458,7 +483,7 @@ class FastThinking:
         Returns:
             Dict: 包含预测结果、置信度、是否需要慢思考等信息
         """
-        # 1. 图像到图像检索（支持树状知识库）
+        # 1. 图像到图像检索
         img_category, img_confidence, img_results = self.image_to_image_retrieval(query_image_path, top_k, use_tree)
         print(f"图像检索结果: {img_category} (置信度: {img_confidence:.4f})")
         
@@ -544,6 +569,52 @@ class FastThinking:
         print(f"是否需要慢思考: {need_slow_thinking}")
         
         return result
+    
+    def trigger_mechanism3(self,
+                       fused_results: List[Tuple[str, float]],
+                       fused_probs: np.ndarray,
+                       topk_overlap: bool,
+                       fused_top1_prob: float,
+                       fused_margin: float,
+                       name_soft_agree: bool = False) -> Tuple[bool, str, float, Dict[str, float]]:
+        """
+        【优化版触发器】统一置信决策模型 (UCD)
+        利用概率、margin、LCB、模态一致性融合为单一指标
+        """
+        if not fused_results:
+            return True, "conflict", 0.0, {}
+
+        cats = [c for c, _ in fused_results[:max(1, self.topk_for_overlap)]]
+        probs = fused_probs[:len(cats)] if fused_probs is not None and fused_probs.size >= len(cats) else np.ones((len(cats),), dtype=np.float32)/len(cats)
+        
+        lcb_per_cat = {c: self.calculate_lcb(c, [float(p)]) for c, p in zip(cats, probs)}
+        best_cat = max(lcb_per_cat, key=lcb_per_cat.get)
+        best_lcb = lcb_per_cat[best_cat]
+        best_prob = float(probs[cats.index(best_cat)])
+
+        # 跨模态一致性评分
+        agreement_score = 1.0 if topk_overlap else 0.5 if name_soft_agree else 0.0
+
+        # 冷启动修正
+        if self.category_stats[best_cat]["n"] < 3:
+            best_lcb += 0.05
+
+        # 统一置信融合
+        confidence_score = (
+            self.alpha * fused_top1_prob +
+            self.beta * fused_margin +
+            self.gamma * best_lcb +
+            self.delta * agreement_score
+        )
+
+        # 简洁触发判定
+        need_slow = confidence_score < self.trigger_threshold
+
+        print(f"[UCD Trigger] cat={best_cat}, score={confidence_score:.4f}, lcb={best_lcb:.4f}, "
+            f"p={fused_top1_prob:.4f}, m={fused_margin:.4f}, agree={agreement_score:.2f}, "
+            f"trigger={'✅' if need_slow else '❌'}")
+
+        return need_slow, best_cat, best_prob, lcb_per_cat
     
     def batch_fast_thinking(self, query_image_paths: List[str], top_k: int = 5) -> List[Dict]:
         """

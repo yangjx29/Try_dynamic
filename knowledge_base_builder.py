@@ -10,6 +10,12 @@
 """
 
 import os
+import sys
+# 当前项目路径（Try_dynamic）插入到 sys.path 最前面
+project_root = "/data/yjx/MLLM/Try_dynamic"
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
+
 import json
 from utils.util import is_similar
 import numpy as np
@@ -58,11 +64,13 @@ class KnowledgeBaseBuilder:
         
         # 知识库存储
         self.image_knowledge_base = {}  # {category: [image_features]} - 全局图像知识库
+        self.image_knowledge_codebook = {}  # {category: [image_features]} - 细粒度知识库
         self.text_knowledge_base = {}   # {category: [text_features]} - 全局文本知识库
         self.category_descriptions = {} # {category: description}
-        
+        self.retrieval.clip_model.vision_model.config.output_hidden_states = True
         # 树状知识库结构
         self.tree_knowledge_base = {}   # {category: tree_structure}
+        self.codebook = {}          # {idx: feature}
         # 树结构: {
         #   "root": {
         #     "global_feature": np.array,  # 全局特征
@@ -540,7 +548,7 @@ class KnowledgeBaseBuilder:
             print(f"处理类别: {category} ({len(image_paths)} 张图像)")
             category_correct = 0
             category_total = 0
-            print(f'image_paths:{image_paths}')
+            # print(f'image_paths:{image_paths}')
             for img_path in image_paths:
                 try:
                     # 执行快思考流程
@@ -762,7 +770,7 @@ class KnowledgeBaseBuilder:
         else:
             return wiki_desc
     
-    def build_image_knowledge_base(self, train_samples: Dict[str, List[str]], 
+    def build_image_knowledge_base(self, train_samples: Dict[str, List[str]], codebook,
                                  augmentation: bool = True) -> Dict[str, np.ndarray]:
         """
         构建图像知识库
@@ -787,14 +795,14 @@ class KnowledgeBaseBuilder:
                 category_features.append(feat)
             
             # 数据增强
-            if augmentation:
-                augmented_paths = self.augment_image(img_path, "all")
-                for aug_path in augmented_paths:
-                    aug_feat = self.retrieval.extract_image_feat(aug_path)
-                    category_features.append(aug_feat)
-                    # 清理临时文件
-                    if os.path.exists(aug_path):
-                        os.remove(aug_path)
+            # if augmentation:
+            #     augmented_paths = self.augment_image(img_path, "all")
+            #     for aug_path in augmented_paths:
+            #         aug_feat = self.retrieval.extract_image_feat(aug_path)
+            #         category_features.append(aug_feat)
+            #         # 清理临时文件
+            #         if os.path.exists(aug_path):
+            #             os.remove(aug_path)
             
             if category_features:
                 # 计算类别平均特征
@@ -806,6 +814,66 @@ class KnowledgeBaseBuilder:
                 print(f"警告: 类别 {category} 没有有效的图像特征")
         
         self.image_knowledge_base = image_kb
+        return image_kb
+    
+    def build_image_knowledge_base_codebook(self, train_samples: Dict[str, List[str]], codebook,
+                                 augmentation: bool = False) -> Dict[str, np.ndarray]:
+        print("构建基于Codebook的图像知识库...")
+        image_kb = {}
+        K = len(codebook) 
+        # 转换为np形式
+        centers = np.stack([codebook[i] for i in range(len(codebook))])
+        for category, image_paths in tqdm(train_samples.items()):
+            # print(f"处理类别: {category}")
+            category_features = []
+            # print(f'image_paths{image_paths}')
+            for img_path in image_paths:
+                # --- Step 1. 提取patch特征 ---
+                patch_feats = self.retrieval.extract_patch_features(img_path)  # [N, D]
+                print(f'patch_feats:{patch_feats.shape}')
+                # --- Step 2. 与codebook计算相似度 ---
+                # sim: [N, K]，每个patch对每个cluster的相似度
+                assert np.allclose(np.linalg.norm(patch_feats, axis=1), 1.0, atol=1e-3)
+                assert np.allclose(np.linalg.norm(centers, axis=1), 1.0, atol=1e-3)
+                sim = np.dot(patch_feats, centers.T)
+                # soft assignment,将相似度转换为 概率分布
+                weights = np.exp(sim) / (np.sum(np.exp(sim), axis=1, keepdims=True) + 1e-8)
+
+                # --- Step 3. 聚合为patch-level重构embedding ---
+                # 对每个patch:  Σ_k (w_k * c_k)
+                weighted_patch_embeds = weights @ centers  # [N, D]
+
+                # --- Step 4. 聚合所有patch为图像embedding ---
+                img_embed = weighted_patch_embeds.mean(axis=0)
+                img_embed = img_embed / (np.linalg.norm(img_embed) + 1e-12)
+                category_features.append(img_embed)
+
+                if augmentation:
+                    augmented_paths = self.augment_image(img_path, "all")
+                    for aug_path in augmented_paths:
+                        aug_patch_feats = self.retrieval.extract_patch_feat(aug_path)
+                        if aug_patch_feats is not None and len(aug_patch_feats) > 0:
+                            sim = np.dot(aug_patch_feats, codebook.T)
+                            weights = np.exp(sim) / (np.sum(np.exp(sim), axis=1, keepdims=True) + 1e-8)
+                            weighted_patch_embeds = weights @ codebook
+                            aug_img_embed = weighted_patch_embeds.mean(axis=0)
+                            aug_img_embed = aug_img_embed / (np.linalg.norm(aug_img_embed) + 1e-12)
+                            category_features.append(aug_img_embed)
+                        # 清理临时文件
+                        if os.path.exists(aug_path):
+                            os.remove(aug_path)
+
+            # --- Step 6. 类别特征聚合 ---
+            if category_features:
+                category_features = np.array(category_features)
+                avg_feature = np.mean(category_features, axis=0)
+                avg_feature = avg_feature / (np.linalg.norm(avg_feature) + 1e-12)
+                image_kb[category] = avg_feature
+                print(f"类别 {category} 图像特征维度: {avg_feature.shape}")
+            else:
+                print(f"警告: 类别 {category} 没有有效的图像特征")
+
+        self.image_knowledge_codebook = image_kb
         return image_kb
     
     def build_text_knowledge_base(self, mllm_bot: MLLMBot, train_samples: Dict[str, List[str]]) -> Dict[str, np.ndarray]:
@@ -842,7 +910,7 @@ class KnowledgeBaseBuilder:
         self.text_knowledge_base = text_kb
         return text_kb
     
-    def build_knowledge_base(self, mllm_bot: MLLMBot, train_samples: Dict[str, List[str]], 
+    def build_knowledge_base(self, mllm_bot: MLLMBot, train_samples: Dict[str, List[str]], codebook,
                            augmentation: bool = True, build_tree: bool = True) -> Tuple[Dict[str, np.ndarray], Dict[str, np.ndarray], Dict[str, Dict]]:
         """
         构建完整知识库（包括全局知识库和树状知识库）
@@ -858,24 +926,25 @@ class KnowledgeBaseBuilder:
         """
         print("开始构建知识库...")
         
-        # 构建全局图像知识库
-        image_kb = self.build_image_knowledge_base(train_samples, augmentation)
-        
+        # 构建全局图像知识库和基于codebook的细粒度图像知识库
+        image_kb_codebook = self.build_image_knowledge_base_codebook(train_samples, codebook)
+        image_kb =  self.build_image_knowledge_base(train_samples, codebook)
         # # 构建全局文本知识库
+        text_kb = {}
         # text_kb = self.build_text_knowledge_base(mllm_bot, train_samples)
         
         # 构建树状知识库
         tree_kb = {}
-        if build_tree:
-            tree_kb = self.build_tree_knowledge_base(mllm_bot, train_samples)
+        # if build_tree:
+        #     tree_kb = self.build_tree_knowledge_base(mllm_bot, train_samples)
         
         print("知识库构建完成!")
         # print(f"全局图像知识库包含 {len(image_kb)} 个类别")
         # print(f"全局文本知识库包含 {len(text_kb)} 个类别")
-        if build_tree:
-            print(f"树状知识库包含 {len(tree_kb)} 个类别")
+        # if build_tree:
+        #     print(f"树状知识库包含 {len(tree_kb)} 个类别")
         
-        return image_kb, text_kb, tree_kb
+        return image_kb, text_kb, image_kb_codebook
     
     def save_knowledge_base(self, save_dir: str):
         """
@@ -886,11 +955,14 @@ class KnowledgeBaseBuilder:
         """
         os.makedirs(save_dir, exist_ok=True)
         
-        # 保存全局图像知识库
+        # 保存图像知识库
         image_kb_path = os.path.join(save_dir, "image_knowledge_base.json")
         image_kb_to_save = {cat: feat.tolist() for cat, feat in self.image_knowledge_base.items()}
         dump_json(image_kb_path, image_kb_to_save)
         
+        image_kb_codebook_path = os.path.join(save_dir, "image_knowledge_codebook.json")
+        image_kb_codebook_to_save = {cat: feat.tolist() for cat, feat in self.image_knowledge_codebook.items()}
+        dump_json(image_kb_codebook_path, image_kb_codebook_to_save)
         # 保存全局文本知识库
         # text_kb_path = os.path.join(save_dir, "text_knowledge_base.json")
         # text_kb_to_save = {cat: feat.tolist() for cat, feat in self.text_knowledge_base.items()}
@@ -966,6 +1038,11 @@ class KnowledgeBaseBuilder:
             image_kb_data = load_json(image_kb_path)
             self.image_knowledge_base = {cat: np.array(feat) for cat, feat in image_kb_data[0].items()}
         
+        image_kb_codebook_path = os.path.join(load_dir, "image_knowledge_codebook.json")
+        if os.path.exists(image_kb_codebook_path):
+            image_kb_codebook_data = load_json(image_kb_codebook_path)
+            self.image_knowledge_codebook = {cat: np.array(feat) for cat, feat in image_kb_codebook_data[0].items()}
+
         # 加载全局文本知识库
         text_kb_path = os.path.join(load_dir, "text_knowledge_base.json")
         if os.path.exists(text_kb_path):
@@ -987,6 +1064,17 @@ class KnowledgeBaseBuilder:
         if self.tree_knowledge_base:
             print(f"树状知识库包含 {len(self.tree_knowledge_base)} 个类别")
     
+    def load_knowledge_codebook(self, load_dir: str):
+        codebook_path = os.path.join(load_dir, "codebook.json")
+        if os.path.exists(codebook_path):
+            codebook = load_json(codebook_path)
+            # 转换为: Dict[int, np.ndarray]
+            self.codebook = {
+                int(k): np.array(v, dtype=np.float32)
+                for k, v in codebook[0].items()
+            }
+
+
     def _deserialize_tree_knowledge_base(self, serialized_tree: Dict) -> Dict:
         """
         反序列化树状知识库
@@ -1063,6 +1151,68 @@ class KnowledgeBaseBuilder:
         similarities.sort(key=lambda x: x[1], reverse=True)
         return similarities[:top_k]
     
+    def image_retrieval_codebook(self, query_image_path: str, top_k: int = 5) -> List[Tuple[str, float]]:
+        """
+        图像检索
+        
+        Args:
+            query_image_path: 查询图像路径
+            top_k: 返回top-k结果
+            
+        Returns:
+            List[Tuple[str, float]]: [(category, similarity_score), ...]
+        """
+        if not self.image_knowledge_base:
+            raise ValueError("图像知识库为空，请先构建知识库")
+        
+        # 提取查询图像特征 改用patch-level
+        #==========new version==========
+        # 1. 提取query图像的patch特征
+        patch_feat = self.retrieval.extract_patch_features(query_image_path)
+        if patch_feat is None or len(patch_feat) == 0:
+            raise ValueError(f"无法提取patch特征: {query_image_path}")
+
+        # 2. Codebook归一化
+        if isinstance(self.codebook, dict):
+            centers = np.stack(list(self.codebook.values()))  # [K, D]
+        else:
+            centers = np.array(self.codebook)
+
+        # 3. 相似度与soft-assignment
+        # tau = 0.07
+        # sim = np.dot(patch_feat, centers.T)
+        # weights = np.exp(sim / tau)
+        # weights = weights / (np.sum(weights, axis=1, keepdims=True) + 1e-8)
+
+        # # 4. 计算patch-level weighted embedding
+        # weighted_patch_embeds = weights @ centers  # [N, D]
+        # patch_weights = np.max(weights, axis=1, keepdims=True)
+        # img_embed = (weighted_patch_embeds * patch_weights).sum(axis=0)
+        # img_embed /= (np.sum(patch_weights) + 1e-8)
+        # query_feat = img_embed / (np.linalg.norm(img_embed) + 1e-12)
+        query_feat = self.caculate_image_feature_with_codebook(patch_feat)
+        # 5. 与知识库比对
+        similarities = [(category, np.dot(query_feat, feat)) for category, feat in self.image_knowledge_base.items()]
+        similarities.sort(key=lambda x: x[1], reverse=True)
+        return similarities[:top_k]
+    
+    def caculate_image_feature_with_codebook(self, patch_feat, tau = 0.07):
+        if isinstance(self.codebook, dict):
+            centers = np.stack(list(self.codebook.values()))  # [K, D]
+        else:
+            centers = np.array(self.codebook)
+        sim = np.dot(patch_feat, centers.T)
+        weights = np.exp(sim / tau)
+        weights = weights / (np.sum(weights, axis=1, keepdims=True) + 1e-8)
+
+        # 4. 计算patch-level weighted embedding
+        weighted_patch_embeds = weights @ centers  # [N, D]
+        patch_weights = np.max(weights, axis=1, keepdims=True)
+        img_embed = (weighted_patch_embeds * patch_weights).sum(axis=0)
+        img_embed /= (np.sum(patch_weights) + 1e-8)
+        query_feat = img_embed / (np.linalg.norm(img_embed) + 1e-12)
+        return query_feat
+
     def text_retrieval(self, query_text: str, top_k: int = 5) -> List[Tuple[str, float]]:
         """
         文本检索
@@ -1185,7 +1335,64 @@ class KnowledgeBaseBuilder:
         # 排序并返回top-k
         final_results.sort(key=lambda x: x[1], reverse=True)
         return final_results[:top_k]
+    
+    def build_codebook(self, image_paths: List[str], num_clusters: int = 10) -> Dict[int, np.ndarray]:
+        """
+        生成图像知识库的 Codebook。
 
+        Args:
+            image_paths: 图像路径列表。
+            num_clusters: 聚类的数量（即 codebook 的大小）。
+
+        Returns:
+            Dict[int, np.ndarray]: {cluster_id: cluster_center_embedding}
+        """
+        from sklearn.cluster import KMeans
+
+        print("开始生成 Codebook")
+
+        # 提取所有图像的 patch token 特征
+        all_patch_features = []
+        for img_paths in tqdm(image_paths, desc="building codebook"):
+            for img_path in img_paths:
+            # print(f'Processing image for codebook: {img_path}')
+                # 提取图像的 patch token 特征
+                # import inspect
+                # cls = type(self.retrieval)
+                # print("Class defined in:", inspect.getfile(cls))
+                # print(f'sys.path:{sys.path}')
+                patch_features = self.retrieval.extract_patch_features(img_path)
+                all_patch_features.append(patch_features)
+        # 合并所有 patch 特征
+        all_patch_features = np.vstack(all_patch_features)
+        print(f"提取的 patch 特征维度: {all_patch_features.shape}")
+
+        # 使用 KMeans 聚类
+        print("开始聚类")
+        kmeans = KMeans(n_clusters=num_clusters, random_state=42)
+        kmeans.fit(all_patch_features)
+
+        # 获取聚类中心
+        codebook = {i: center for i, center in enumerate(kmeans.cluster_centers_)}
+        # print(f'codebook:{codebook}')
+        print(f"Codebook 生成完成，包含 {len(codebook)} 个聚类中心")
+
+        self.codebook = codebook
+        return codebook
+
+    def save_codebook(self, codebook, save_path):
+        """
+        保存生成的 Codebook。
+
+        Args:
+            codebook: 生成的 Codebook。
+            save_path: 保存路径。
+        """
+        os.makedirs(os.path.dirname(save_path), exist_ok=True)
+        codebook_to_save = {k: v.tolist() for k, v in codebook.items()}
+        dump_json(save_path, codebook_to_save)
+        print(f"Codebook 已保存到 {save_path}")
+    
 
 # 示例使用
 if __name__ == "__main__":

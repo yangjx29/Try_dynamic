@@ -80,11 +80,29 @@ class FastSlowThinkingSystem:
             knowledge_base_builder=self.kb_builder,
             fast_thinking=self.fast_thinking
         )
-    
+
+    def build_codebook(self, train_image_list, save_dir = "./codebook", num_clusters = 20) -> None:
+        """
+        构建代码本
+
+        Args:
+            train_samples: {category: [image_paths]} 训练样本
+            save_dir: 代码本保存目录
+            num_clusters: 聚类数量
+        """
+        codebook = self.kb_builder.build_codebook(train_image_list, num_clusters=num_clusters)
+
+        # 保存codebook
+        save_path = os.path.join(save_dir, "codebook.json")
+        os.makedirs(save_dir, exist_ok=True)
+        self.kb_builder.save_codebook(codebook, save_path)
+        return codebook
+
     def build_knowledge_base(self, train_samples: Dict[str, List[str]], 
-                           save_dir: str = "./knowledge_base",
-                           augmentation: bool = True,
-                           build_tree: bool = True) -> Tuple[Dict, Dict, Dict]:
+                            codebook,
+                            save_dir: str = "./knowledge_base",
+                            augmentation: bool = False,
+                            build_tree: bool = False) -> Tuple[Dict, Dict, Dict]:
         """
         构建知识库（包括全局知识库和树状知识库）
         
@@ -100,9 +118,9 @@ class FastSlowThinkingSystem:
         print("构建知识库...")
         print(f"训练样本包含 {len(train_samples)} 个类别")
         
-        # 构建知识库（包括全局知识库和树状知识库）
-        image_kb, text_kb, tree_kb = self.kb_builder.build_knowledge_base(
-            self.mllm_bot, train_samples, augmentation, build_tree
+        # 构建知识库
+        image_kb, text_kb, image_kb_codebook = self.kb_builder.build_knowledge_base(
+            self.mllm_bot, train_samples, codebook, augmentation, build_tree
         )
         
         # 保存知识库
@@ -121,7 +139,7 @@ class FastSlowThinkingSystem:
         # print(f"初始化准确率: {stats_summary['initialization_accuracy']:.4f}")
 
         print("知识库构建完成!")
-        return image_kb, text_kb, tree_kb
+        return image_kb, text_kb, image_kb_codebook
     
     def load_knowledge_base(self, load_dir: str = "./knowledge_base"):
         """
@@ -132,6 +150,10 @@ class FastSlowThinkingSystem:
         """
         print(f"从 {load_dir} 加载知识库...")
         self.kb_builder.load_knowledge_base(load_dir)
+        print("知识库加载完成!")
+
+    def load_knowledge_codebook(self, load_dir: str = "./knowledge_base"):
+        self.kb_builder.load_knowledge_codebook(load_dir)
         print("知识库加载完成!")
     
     def classify_single_image(self, query_image_path: str, 
@@ -172,12 +194,12 @@ class FastSlowThinkingSystem:
             slow_start_time = time.time()
             
             # 3. 慢思考
-            # slow_result = self.slow_thinking.slow_thinking_pipeline(
-            #     query_image_path, fast_result, top_k
-            # )
-            slow_result = self.slow_thinking.slow_thinking_pipeline2(
+            slow_result = self.slow_thinking.slow_thinking_pipeline4(
                 query_image_path, fast_result, top_k
             )
+            # slow_result = self.slow_thinking.slow_thinking_pipeline2(
+            #     query_image_path, fast_result, top_k
+            # )
             slow_time = time.time() - slow_start_time
             
             # 4. 最终决策：如果快慢思考结果不一致，进行融合决策

@@ -1,0 +1,503 @@
+/data/yjx/cache/conda/envs/finer/lib/python3.9/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: '/data/yjx/cache/conda/envs/finer/lib/python3.9/site-packages/torchvision/image.so: undefined symbol: _ZN3c1017RegisterOperatorsD1Ev'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Namespace(mode='build_knowledge_base', config_file_env='./configs/env_machine.yml', config_file_expt='./configs/expts/dog120_all.yml', num_per_category='4', kshot=None, region_num=None, superclass=None, gallery_out=None, fusion_method='concat', knowledge_base_dir='/data/yjx/MLLM/Try_dynamic/experiments/dog120/knowledge_base', query_image=None, test_data_dir=None, results_out='./results.json', use_slow_thinking=None, confidence_threshold=0.8, similarity_threshold=0.7)
+{'setup': 'ours', 'experiment': 5.0, 'dataset_name': 'dog', 'num_classes': 120, 'num_base': 60, 'num_novel': 60, 'seed': 1, 'batch_size': 256, 'clustering_method': 'multi_clip_voting', 'model_size': 'ViT-B/16', 'model_size_vqa': 'OPT6.7B-COCO', 'model_size_mllm': 'Qwen2.5-VL-7B', 'model_type_llm': 'gpt-3.5-turbo', 'image_size': 224, 'verbose': False, 'host': 'xiao', 'num_workers': 16, 'device': 'cuda', 'device_count': '1', 'device_id': '0', 'data_dir': './datasets/dogs_120', 'expt_dir': './experiments/dog120', 'expt_dir_describe': './experiments/dog120/describe', 'path_vqa_questions': './experiments/dog120/describe/dog_vqa_questions_ours', 'path_vqa_answers': './experiments/dog120/describe/dog_attributes_pairs', 'path_llm_prompts': './experiments/dog120/describe/dog_llm_prompts', 'path_identify_answers': './experiments/dog120/identify', 'expt_dir_guess': './experiments/dog120/guess', 'path_llm_replies_raw': './experiments/dog120/guess/dog_llm_replies_raw', 'path_llm_replies_jsoned': './experiments/dog120/guess/dog_llm_replies_jsoned', 'path_llm_gussed_names': './experiments/dog120/guess/dog_llm_gussed_names', 'expt_dir_gallery': './experiments/dog120/gallery', 'path_references': './experiments/dog120/gallery/dog_image_references', 'path_regions': './experiments/dog120/gallery/dog_image_regions', 'path_descriptions': './experiments/dog120/gallery/dog_image_descriptions_attn', 'expt_dir_grouping': './experiments/dog120/grouping'}
+初始化MLLM模型...
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:12<00:49, 12.44s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:18<00:26,  8.73s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:24<00:14,  7.46s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:30<00:06,  6.88s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:32<00:00,  5.02s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:32<00:00,  6.45s/it]
+local_model_path: /home/Dataset/Models/Qwen/Qwen2.5-VL-7B-Instruct
+未找到历史统计量文件，将从头开始
+构建发现集,img_root: ./datasets/dogs_120/images_discovery_all_4
+subcat_to_sample: {'Black-and-tan Coonhound': './datasets/dogs_120/images_discovery_all_4/014.Black_and_tan_Coonhound/014.Black_and_tan_Coonhound_n02089078_4024.jpg', 'Boston Bull': './datasets/dogs_120/images_discovery_all_4/044.Boston_Bull/044.Boston_Bull_n02096585_6567.jpg', 'Dandi Dinmont': './datasets/dogs_120/images_discovery_all_4/043.Dandi_Dinmont/043.Dandi_Dinmont_n02096437_3356.jpg', 'Maltese Dog': './datasets/dogs_120/images_discovery_all_4/002.Maltese_Dog/002.Maltese_Dog_n02085936_17059.jpg', 'Basset Hound': './datasets/dogs_120/images_discovery_all_4/010.Basset_Hound/010.Basset_Hound_n02088238_9595.jpg', 'French Bulldog': './datasets/dogs_120/images_discovery_all_4/094.French_Bulldog/094.French_Bulldog_n02108915_2570.jpg', 'Afghan Hound': './datasets/dogs_120/images_discovery_all_4/009.Afghan_Hound/009.Afghan_Hound_n02088094_3233.jpg', 'American Staffordshire Terrier': './datasets/dogs_120/images_discovery_all_4/029.American_Staffordshire_Terrier/029.American_Staffordshire_Terrier_n02093428_15784.jpg', 'Norwich Terrier': './datasets/dogs_120/images_discovery_all_4/035.Norwich_Terrier/035.Norwich_Terrier_n02094258_530.jpg', 'Miniature Pinscher': './datasets/dogs_120/images_discovery_all_4/086.Miniature_Pinscher/086.Miniature_Pinscher_n02107312_5567.jpg', 'Dhole': './datasets/dogs_120/images_discovery_all_4/118.Dhole/118.Dhole_n02115913_4275.jpg', 'Schipperke': './datasets/dogs_120/images_discovery_all_4/072.Schipperke/072.Schipperke_n02104365_7887.jpg', 'Staffordshire Bullterrier': './datasets/dogs_120/images_discovery_all_4/028.Staffordshire_Bullterrier/028.Staffordshire_Bullterrier_n02093256_5295.jpg', 'Komondor': './datasets/dogs_120/images_discovery_all_4/077.Komondor/077.Komondor_n02105505_3698.jpg', 'Shetland Sheepdog': './datasets/dogs_120/images_discovery_all_4/079.Shetland_Sheepdog/079.Shetland_Sheepdog_n02105855_18564.jpg', 'Pembroke': './datasets/dogs_120/images_discovery_all_4/111.Pembroke/111.Pembroke_n02113023_6161.jpg', 'Chesapeake Bay Retriever': './datasets/dogs_120/images_discovery_all_4/058.Chesapeake_Bay_Retriever/058.Chesapeake_Bay_Retriever_n02099849_513.jpg', 'Pekinese': './datasets/dogs_120/images_discovery_all_4/003.Pekinese/003.Pekinese_n02086079_15979.jpg', 'Saluki': './datasets/dogs_120/images_discovery_all_4/025.Saluki/025.Saluki_n02091831_2606.jpg', 'Pug': './datasets/dogs_120/images_discovery_all_4/102.Pug/102.Pug_n02110958_12120.jpg', 'Irish Setter': './datasets/dogs_120/images_discovery_all_4/062.Irish_Setter/062.Irish_Setter_n02100877_1803.jpg', 'English Springer Spaniel': './datasets/dogs_120/images_discovery_all_4/066.English_Springer_Spaniel/066.English_Springer_Spaniel_n02102040_4295.jpg', 'Labrador Retriever': './datasets/dogs_120/images_discovery_all_4/057.Labrador_Retriever/057.Labrador_Retriever_n02099712_7142.jpg', 'Toy Terrier': './datasets/dogs_120/images_discovery_all_4/007.Toy_Terrier/007.Toy_Terrier_n02087046_5407.jpg', 'German Shepard': './datasets/dogs_120/images_discovery_all_4/084.German_Shepard/084.German_Shepard_n02106662_15398.jpg', 'Scotch Terrier': './datasets/dogs_120/images_discovery_all_4/048.Scotch_Terrier/048.Scotch_Terrier_n02097298_8392.jpg', 'EntleBucher': './datasets/dogs_120/images_discovery_all_4/090.EntleBucher/090.EntleBucher_n02108000_1750.jpg', 'German Short-haired Pointer': './datasets/dogs_120/images_discovery_all_4/059.German_Short_haired_Pointer/059.German_Short_haired_Pointer_n02100236_4851.jpg', 'Standard Schnauzer': './datasets/dogs_120/images_discovery_all_4/047.Standard_Schnauzer/047.Standard_Schnauzer_n02097209_4178.jpg', 'Miniature Schnauzer': './datasets/dogs_120/images_discovery_all_4/045.Miniature_Schnauzer/045.Miniature_Schnauzer_n02097047_1443.jpg', 'Shih-Tzu': './datasets/dogs_120/images_discovery_all_4/004.Shih_Tzu/004.Shih_Tzu_n02086240_323.jpg', 'Brittany': './datasets/dogs_120/images_discovery_all_4/064.Brittany/064.Brittany_n02101388_881.jpg', 'Lhasa': './datasets/dogs_120/images_discovery_all_4/053.Lhasa/053.Lhasa_n02098413_5802.jpg', 'Australian Terrier': './datasets/dogs_120/images_discovery_all_4/042.Australian_Terrier/042.Australian_Terrier_n02096294_8721.jpg', 'Sealyham Terrier': './datasets/dogs_120/images_discovery_all_4/039.Sealyham_Terrier/039.Sealyham_Terrier_n02095889_1019.jpg', 'Welsh Springer Spaniel': './datasets/dogs_120/images_discovery_all_4/067.Welsh_Springer_Spaniel/067.Welsh_Springer_Spaniel_n02102177_1874.jpg', 'Cocker Spaniel': './datasets/dogs_120/images_discovery_all_4/068.Cocker_Spaniel/068.Cocker_Spaniel_n02102318_6612.jpg', 'Appenzeller': './datasets/dogs_120/images_discovery_all_4/089.Appenzeller/089.Appenzeller_n02107908_5162.jpg', 'Redbone': './datasets/dogs_120/images_discovery_all_4/017.Redbone/017.Redbone_n02090379_3300.jpg', 'African Hunting Dog': './datasets/dogs_120/images_discovery_all_4/119.African_Hunting_Dog/119.African_Hunting_Dog_n02116738_1398.jpg', 'Toy Poodle': './datasets/dogs_120/images_discovery_all_4/113.Toy_Poodle/113.Toy_Poodle_n02113624_1832.jpg', 'Weimaraner': './datasets/dogs_120/images_discovery_all_4/027.Weimaraner/027.Weimaraner_n02092339_327.jpg', 'Cairn': './datasets/dogs_120/images_discovery_all_4/041.Cairn/041.Cairn_n02096177_1710.jpg', 'Dingo': './datasets/dogs_120/images_discovery_all_4/117.Dingo/117.Dingo_n02115641_6183.jpg', 'Norfolk Terrier': './datasets/dogs_120/images_discovery_all_4/034.Norfolk_Terrier/034.Norfolk_Terrier_n02094114_61.jpg', 'Miniature Poodle': './datasets/dogs_120/images_discovery_all_4/114.Miniature_Poodle/114.Miniature_Poodle_n02113712_2568.jpg', 'Doberman': './datasets/dogs_120/images_discovery_all_4/085.Doberman/085.Doberman_n02107142_11493.jpg', 'Mexican Hairless': './datasets/dogs_120/images_discovery_all_4/116.Mexican_Hairless/116.Mexican_Hairless_n02113978_1653.jpg', 'Groenendael': './datasets/dogs_120/images_discovery_all_4/073.Groenendael/073.Groenendael_n02105056_785.jpg', 'Bloodhound': './datasets/dogs_120/images_discovery_all_4/012.Bloodhound/012.Bloodhound_n02088466_9691.jpg', 'Bernese Mountain Dog': './datasets/dogs_120/images_discovery_all_4/088.Bernese_Mountain_Dog/088.Bernese_Mountain_Dog_n02107683_1248.jpg', 'Great Dane': './datasets/dogs_120/images_discovery_all_4/095.Great_Dane/095.Great_Dane_n02109047_1659.jpg', 'Airedale': './datasets/dogs_120/images_discovery_all_4/040.Airedale/040.Airedale_n02096051_668.jpg', 'Pomeranian': './datasets/dogs_120/images_discovery_all_4/107.Pomeranian/107.Pomeranian_n02112018_877.jpg', 'Bouvier des Flandres': './datasets/dogs_120/images_discovery_all_4/082.Bouvier_des_Flandres/082.Bouvier_des_Flandres_n02106382_276.jpg', 'Irish Wolfhound': './datasets/dogs_120/images_discovery_all_4/019.Irish_Wolfhound/019.Irish_Wolfhound_n02090721_272.jpg', 'Greater Swiss Mountain Dog': './datasets/dogs_120/images_discovery_all_4/087.Greater_Swiss_Mountain_Dog/087.Greater_Swiss_Mountain_Dog_n02107574_2582.jpg', 'Siberian Husky': './datasets/dogs_120/images_discovery_all_4/099.Siberian_Husky/099.Siberian_Husky_n02110185_8360.jpg', 'Briard': './datasets/dogs_120/images_discovery_all_4/075.Briard/075.Briard_n02105251_6572.jpg', 'Irish Terrier': './datasets/dogs_120/images_discovery_all_4/033.Irish_Terrier/033.Irish_Terrier_n02093991_2518.jpg', 'Bluetick': './datasets/dogs_120/images_discovery_all_4/013.Bluetick/013.Bluetick_n02088632_2364.jpg', 'English Setter': './datasets/dogs_120/images_discovery_all_4/061.English_Setter/061.English_Setter_n02100735_3194.jpg', 'Italian Greyhound': './datasets/dogs_120/images_discovery_all_4/020.Italian_Greyhound/020.Italian_Greyhound_n02091032_7406.jpg', 'Cardigan': './datasets/dogs_120/images_discovery_all_4/112.Cardigan/112.Cardigan_n02113186_478.jpg', 'Gordon Setter': './datasets/dogs_120/images_discovery_all_4/063.Gordon_Setter/063.Gordon_Setter_n02101006_1707.jpg', 'Rottweiler': './datasets/dogs_120/images_discovery_all_4/083.Rottweiler/083.Rottweiler_n02106550_3610.jpg', 'Borzoi': './datasets/dogs_120/images_discovery_all_4/018.Borzoi/018.Borzoi_n02090622_7677.jpg', 'Rhodesian Ridgeback': './datasets/dogs_120/images_discovery_all_4/008.Rhodesian_Ridgeback/008.Rhodesian_Ridgeback_n02087394_3311.jpg', 'Silky Terrier': './datasets/dogs_120/images_discovery_all_4/050.Silky_Terrier/050.Silky_Terrier_n02097658_9327.jpg', 'Malamute': './datasets/dogs_120/images_discovery_all_4/098.Malamute/098.Malamute_n02110063_210.jpg', 'Irish Water Spaniel': './datasets/dogs_120/images_discovery_all_4/070.Irish_Water_Spaniel/070.Irish_Water_Spaniel_n02102973_4169.jpg', 'Affenpinscher': './datasets/dogs_120/images_discovery_all_4/100.Affenpinscher/100.Affenpinscher_n02110627_11853.jpg', 'Old English Sheepdog': './datasets/dogs_120/images_discovery_all_4/078.Old_English_Sheepdog/078.Old_English_Sheepdog_n02105641_3585.jpg', 'Samoyed': './datasets/dogs_120/images_discovery_all_4/106.Samoyed/106.Samoyed_n02111889_4368.jpg', 'Ibizian Hound': './datasets/dogs_120/images_discovery_all_4/022.Ibizian_Hound/022.Ibizian_Hound_n02091244_2709.jpg', 'Chihuaha': './datasets/dogs_120/images_discovery_all_4/000.Chihuaha/000.Chihuaha_n02085620_14516.jpg', 'Norwegian Elkhound': './datasets/dogs_120/images_discovery_all_4/023.Norwegian_Elkhound/023.Norwegian_Elkhound_n02091467_332.jpg', 'Yorkshire Terrier': './datasets/dogs_120/images_discovery_all_4/036.Yorkshire_Terrier/036.Yorkshire_Terrier_n02094433_2537.jpg', 'Wirehaired Fox Terrier': './datasets/dogs_120/images_discovery_all_4/037.Wirehaired_Fox_Terrier/037.Wirehaired_Fox_Terrier_n02095314_591.jpg', 'Beagle': './datasets/dogs_120/images_discovery_all_4/011.Beagle/011.Beagle_n02088364_2415.jpg', 'Keeshond': './datasets/dogs_120/images_discovery_all_4/109.Keeshond/109.Keeshond_n02112350_8391.jpg', 'Walker Hound': './datasets/dogs_120/images_discovery_all_4/015.Walker_Hound/015.Walker_Hound_n02089867_2325.jpg', 'Basenji': './datasets/dogs_120/images_discovery_all_4/101.Basenji/101.Basenji_n02110806_6323.jpg', 'Great Pyrenees': './datasets/dogs_120/images_discovery_all_4/105.Great_Pyrenees/105.Great_Pyrenees_n02111500_4590.jpg', 'Giant Schnauzer': './datasets/dogs_120/images_discovery_all_4/046.Giant_Schnauzer/046.Giant_Schnauzer_n02097130_243.jpg', 'Papillon': './datasets/dogs_120/images_discovery_all_4/006.Papillon/006.Papillon_n02086910_4388.jpg', 'Otterhound': './datasets/dogs_120/images_discovery_all_4/024.Otterhound/024.Otterhound_n02091635_1568.jpg', 'Border Terrier': './datasets/dogs_120/images_discovery_all_4/031.Border_Terrier/031.Border_Terrier_n02093754_7403.jpg', 'Bedlington Terrier': './datasets/dogs_120/images_discovery_all_4/030.Bedlington_Terrier/030.Bedlington_Terrier_n02093647_2779.jpg', 'Soft-coated Wheaten Terrier': './datasets/dogs_120/images_discovery_all_4/051.Soft_coated_Wheaten_Terrier/051.Soft_coated_Wheaten_Terrier_n02098105_1578.jpg', 'Kuvasz': './datasets/dogs_120/images_discovery_all_4/071.Kuvasz/071.Kuvasz_n02104029_1287.jpg', 'Brabancon Griffon': './datasets/dogs_120/images_discovery_all_4/110.Brabancon_Griffon/110.Brabancon_Griffon_n02112706_2191.jpg', 'Vizsla': './datasets/dogs_120/images_discovery_all_4/060.Vizsla/060.Vizsla_n02100583_11888.jpg', 'Scottish Deerhound': './datasets/dogs_120/images_discovery_all_4/026.Scottish_Deerhound/026.Scottish_Deerhound_n02092002_9863.jpg', 'Collie': './datasets/dogs_120/images_discovery_all_4/081.Border_Collie/081.Border_Collie_n02106166_3416.jpg', 'Saint Bernard': './datasets/dogs_120/images_discovery_all_4/096.Saint_Bernard/096.Saint_Bernard_n02109525_2369.jpg', 'Blenheim Spaniel': './datasets/dogs_120/images_discovery_all_4/005.Blenheim_Spaniel/005.Blenheim_Spaniel_n02086646_4220.jpg', 'Lakeland Terrier': './datasets/dogs_120/images_discovery_all_4/038.Lakeland_Terrier/038.Lakeland_Terrier_n02095570_4256.jpg', 'Bull Mastiff': './datasets/dogs_120/images_discovery_all_4/092.Bull_Mastiff/092.Bull_Mastiff_n02108422_3086.jpg', 'Newfoundland': './datasets/dogs_120/images_discovery_all_4/104.Newfoundland/104.Newfoundland_n02111277_2456.jpg', 'Kelpie': './datasets/dogs_120/images_discovery_all_4/076.Kelpie/076.Kelpie_n02105412_5395.jpg', 'Malinois': './datasets/dogs_120/images_discovery_all_4/074.Malinois/074.Malinois_n02105162_6093.jpg', 'West Highland White Terrier': './datasets/dogs_120/images_discovery_all_4/052.West_Highland_White_Terrier/052.West_Highland_White_Terrier_n02098286_5829.jpg', 'Sussex Spaniel': './datasets/dogs_120/images_discovery_all_4/069.Sussex_Spaniel/069.Sussex_Spaniel_n02102480_142.jpg', 'Boxer': './datasets/dogs_120/images_discovery_all_4/091.Boxer/091.Boxer_n02108089_3547.jpg', 'Chow': './datasets/dogs_120/images_discovery_all_4/108.Chow/108.Chow_n02112137_5601.jpg', 'Tibetan Terrier': './datasets/dogs_120/images_discovery_all_4/049.Tibetan_Terrier/049.Tibetan_Terrier_n02097474_494.jpg', 'Golden Retriever': './datasets/dogs_120/images_discovery_all_4/056.Golden_Retriever/056.Golden_Retriever_n02099601_1249.jpg', 'Eskimo Dog': './datasets/dogs_120/images_discovery_all_4/097.Eskimo_Dog/097.Eskimo_Dog_n02109961_16491.jpg', 'Japanese Spaniel': './datasets/dogs_120/images_discovery_all_4/001.Japanese_Spaniel/001.Japanese_Spaniel_n02085782_3727.jpg', 'Standard Poodle': './datasets/dogs_120/images_discovery_all_4/115.Standard_Poodle/115.Standard_Poodle_n02113799_2466.jpg', 'Clumber': './datasets/dogs_120/images_discovery_all_4/065.Clumber/065.Clumber_n02101556_5167.jpg', 'English Foxhound': './datasets/dogs_120/images_discovery_all_4/016.English_Foxhound/016.English_Foxhound_n02089973_32.jpg', 'Leonberg': './datasets/dogs_120/images_discovery_all_4/103.Leonberg/103.Leonberg_n02111129_1851.jpg', 'Whippet': './datasets/dogs_120/images_discovery_all_4/021.Whippet/021.Whippet_n02091134_13940.jpg', 'Kerry Blue Terrier': './datasets/dogs_120/images_discovery_all_4/032.Kerry_Blue_Terrier/032.Kerry_Blue_Terrier_n02093859_3238.jpg', 'Curly-coater Retriever': './datasets/dogs_120/images_discovery_all_4/055.Curly_coater_Retriever/055.Curly_coater_Retriever_n02099429_3029.jpg', 'Flat-coated Retriever': './datasets/dogs_120/images_discovery_all_4/054.Flat_coated_Retriever/054.Flat_coated_Retriever_n02099267_5073.jpg', 'Tibetan Mastiff': './datasets/dogs_120/images_discovery_all_4/093.Tibetan_Mastiff/093.Tibetan_Mastiff_n02108551_1815.jpg'}
+构建知识库，包含 119 个类别, dog datasets:120
+构建知识库...
+训练样本包含 119 个类别
+开始构建知识库...
+构建树状知识库...
+  0%|          | 0/119 [00:00<?, ?it/s]  1%|          | 1/119 [00:55<1:49:11, 55.52s/it]  2%|▏         | 2/119 [01:56<1:54:18, 58.62s/it]  3%|▎         | 3/119 [02:50<1:49:25, 56.60s/it]  3%|▎         | 4/119 [03:32<1:37:10, 50.70s/it]  4%|▍         | 5/119 [04:07<1:25:43, 45.12s/it]  5%|▌         | 6/119 [04:52<1:24:48, 45.03s/it]  6%|▌         | 7/119 [05:41<1:26:51, 46.53s/it]  7%|▋         | 8/119 [06:48<1:37:50, 52.89s/it]  8%|▊         | 9/119 [07:40<1:36:34, 52.68s/it]  8%|▊         | 10/119 [08:32<1:35:18, 52.46s/it]  9%|▉         | 11/119 [09:34<1:39:53, 55.49s/it] 10%|█         | 12/119 [10:19<1:33:11, 52.26s/it] 11%|█         | 13/119 [11:08<1:30:21, 51.15s/it] 12%|█▏        | 14/119 [11:49<1:24:23, 48.23s/it] 13%|█▎        | 15/119 [12:48<1:28:52, 51.28s/it]处理类别: Black-and-tan Coonhound
+MLLM reply bounding box: ['head: [160, 10, 255, 100]\nears: [140, 40, 200, 100]\ntail: [190, 0, 255, 50]\nfur_color_distribution: [100, 100, 255, 255]\nbody_proportions: [100, 100, 255, 255]\ndistinctive_markings: [100, 100, 255, 255]']
+MLLM regions: {'head': [(160, 10, 255, 100)], 'ears': [(140, 40, 200, 100)], 'tail': [(190, 0, 255, 50)], 'fur_color_distribution': [(100, 100, 255, 255)], 'body_proportions': [(100, 100, 255, 255)], 'distinctive_markings': [(100, 100, 255, 255)]}
+类别 Black-and-tan Coonhound 树结构构建完成，包含 6 个区域
+处理类别: Boston Bull
+MLLM reply bounding box: ['head: [100, 60, 290, 180]\nears: [130, 0, 340, 100]\ntail: [79, 180, 120, 364]\nbody: [100, 170, 260, 364]\nfur_color: [100, 170, 260, 364]\nface_mask: [100, 170, 260, 364]']
+MLLM regions: {'head': [(100, 60, 290, 180)], 'ears': [(130, 0, 340, 100)], 'tail': [(79, 180, 120, 364)], 'body': [(100, 170, 260, 364)], 'fur_color': [(100, 170, 260, 364)], 'face_mask': [(100, 170, 260, 364)]}
+类别 Boston Bull 树结构构建完成，包含 6 个区域
+处理类别: Dandi Dinmont
+MLLM reply bounding box: ['head: [34, 78, 142, 195]\nears: [50, 40, 130, 90]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [30, 160, 350, 450]\nbody_proportions: [100, 200, 300, 350]\ndistinctive_markings: [100, 150, 200, 250]']
+MLLM regions: {'head': [(34, 78, 142, 195)], 'ears': [(50, 40, 130, 90)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(30, 160, 350, 450)], 'body_proportions': [(100, 200, 300, 350)], 'distinctive_markings': [(100, 150, 200, 250)]}
+类别 Dandi Dinmont 树结构构建完成，包含 6 个区域
+处理类别: Maltese Dog
+MLLM reply bounding box: ['head: [34, 0, 416, 250]\nears: [50, 40, 130, 90]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [100, 100, 400, 350]\nbody_proportions: [100, 100, 400, 350]']
+MLLM regions: {'head': [(34, 0, 416, 250)], 'ears': [(50, 40, 130, 90)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(100, 100, 400, 350)], 'body_proportions': [(100, 100, 400, 350)]}
+类别 Maltese Dog 树结构构建完成，包含 5 个区域
+处理类别: Basset Hound
+MLLM reply bounding box: ['head: [34, 78, 142, 195]\nears: [50, 40, 130, 90]\ntail: [200, 150, 270, 250]\nbody: [100, 20, 350, 446]\nfur_color: [100, 100, 350, 350]']
+MLLM regions: {'head': [(34, 78, 142, 195)], 'ears': [(50, 40, 130, 90)], 'tail': [(200, 150, 270, 250)], 'body': [(100, 20, 350, 446)], 'fur_color': [(100, 100, 350, 350)]}
+类别 Basset Hound 树结构构建完成，包含 5 个区域
+处理类别: French Bulldog
+MLLM reply bounding box: ['head: [34, 78, 142, 195]\nears: [50, 40, 130, 90]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [100, 100, 200, 200]\nbody_proportions: [100, 200, 200, 300]']
+MLLM regions: {'head': [(34, 78, 142, 195)], 'ears': [(50, 40, 130, 90)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(100, 100, 200, 200)], 'body_proportions': [(100, 200, 200, 300)]}
+类别 French Bulldog 树结构构建完成，包含 5 个区域
+处理类别: Afghan Hound
+MLLM reply bounding box: ['head: [260, 35, 382, 190]\nears: [230, 35, 382, 190]\ntail: [30, 200, 240, 490]\nfur_color_distribution: [30, 190, 390, 490]\nbody_proportions: [30, 190, 390, 490]\ndistinctive_markings: [130, 200, 390, 490]']
+MLLM regions: {'head': [(260, 35, 382, 190)], 'ears': [(230, 35, 382, 190)], 'tail': [(30, 200, 240, 490)], 'fur_color_distribution': [(30, 190, 390, 490)], 'body_proportions': [(30, 190, 390, 490)], 'distinctive_markings': [(130, 200, 390, 490)]}
+类别 Afghan Hound 树结构构建完成，包含 6 个区域
+处理类别: American Staffordshire Terrier
+MLLM reply bounding box: ['head: [160, 40, 395, 200]\nears: [199, 80, 395, 150]\ntail: [109, 0, 135, 35]\nfur_color: [100, 20, 400, 200]\nbody_proportions: [80, 20, 400, 200]\ndistinctive_markings: [100, 20, 400, 200]']
+MLLM regions: {'head': [(160, 40, 395, 200)], 'ears': [(199, 80, 395, 150)], 'tail': [(109, 0, 135, 35)], 'fur_color': [(100, 20, 400, 200)], 'body_proportions': [(80, 20, 400, 200)], 'distinctive_markings': [(100, 20, 400, 200)]}
+类别 American Staffordshire Terrier 树结构构建完成，包含 6 个区域
+处理类别: Norwich Terrier
+MLLM reply bounding box: ['head: [68, 100, 335, 340]\nears: [69, 99, 334, 200]\ntail: [399, 0, 596, 200]\nfur_color_distribution: [100, 100, 550, 350]\nbody_proportions: [100, 100, 550, 350]\ndistinctive_markings: [100, 100, 550, 350]']
+MLLM regions: {'head': [(68, 100, 335, 340)], 'ears': [(69, 99, 334, 200)], 'tail': [(399, 0, 596, 200)], 'fur_color_distribution': [(100, 100, 550, 350)], 'body_proportions': [(100, 100, 550, 350)], 'distinctive_markings': [(100, 100, 550, 350)]}
+类别 Norwich Terrier 树结构构建完成，包含 6 个区域
+处理类别: Miniature Pinscher
+MLLM reply bounding box: ['head: [160, 60, 318, 190]\nears: [109, 35, 320, 120]\ntail: [130, 260, 220, 315]\nfur_color: [100, 100, 290, 350]\nbody_proportions: [150, 180, 300, 350]\ndistinctive_markings: [180, 150, 280, 250]']
+MLLM regions: {'head': [(160, 60, 318, 190)], 'ears': [(109, 35, 320, 120)], 'tail': [(130, 260, 220, 315)], 'fur_color': [(100, 100, 290, 350)], 'body_proportions': [(150, 180, 300, 350)], 'distinctive_markings': [(180, 150, 280, 250)]}
+类别 Miniature Pinscher 树结构构建完成，包含 6 个区域
+处理类别: Dhole
+MLLM reply bounding box: ['head: [86, 36, 171, 125]\nears: [88, 37, 170, 90]\ntail: [399, 115, 477, 245]\nbody: [110, 109, 477, 282]\nfur_color: [100, 110, 477, 282]\nneck: [100, 110, 200, 282]']
+MLLM regions: {'head': [(86, 36, 171, 125)], 'ears': [(88, 37, 170, 90)], 'tail': [(399, 115, 477, 245)], 'body': [(110, 109, 477, 282)], 'fur_color': [(100, 110, 477, 282)], 'neck': [(100, 110, 200, 282)]}
+类别 Dhole 树结构构建完成，包含 6 个区域
+处理类别: Schipperke
+MLLM reply bounding box: ['head: [160, 50, 270, 180]\nears: [165, 15, 270, 80]\ntail: [350, 130, 489, 265]\nfur_color: [119, 130, 489, 340]\nbody_proportions: [119, 130, 489, 340]']
+MLLM regions: {'head': [(160, 50, 270, 180)], 'ears': [(165, 15, 270, 80)], 'tail': [(350, 130, 489, 265)], 'fur_color': [(119, 130, 489, 340)], 'body_proportions': [(119, 130, 489, 340)]}
+类别 Schipperke 树结构构建完成，包含 5 个区域
+处理类别: Staffordshire Bullterrier
+MLLM reply bounding box: ['head: [69, 28, 312, 198]\nears: [72, 28, 312, 198]\ntail: [425, 298, 622, 529]\nbody: [118, 178, 622, 585]\nfur_color: [162, 198, 250, 400]\nneck: [162, 198, 250, 400]']
+MLLM regions: {'head': [(69, 28, 312, 198)], 'ears': [(72, 28, 312, 198)], 'tail': [(425, 298, 622, 529)], 'body': [(118, 178, 622, 585)], 'fur_color': [(162, 198, 250, 400)], 'neck': [(162, 198, 250, 400)]}
+类别 Staffordshire Bullterrier 树结构构建完成，包含 6 个区域
+处理类别: Komondor
+MLLM reply bounding box: ['head: [34, 78, 142, 195]\nears: [50, 40, 130, 90]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [100, 100, 200, 200]\nbody_proportions: [200, 200, 300, 300]']
+MLLM regions: {'head': [(34, 78, 142, 195)], 'ears': [(50, 40, 130, 90)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(100, 100, 200, 200)], 'body_proportions': [(200, 200, 300, 300)]}
+类别 Komondor 树结构构建完成，包含 5 个区域
+处理类别: Shetland Sheepdog
+MLLM reply bounding box: ['head: [65, 72, 199, 235]\nears: [225, 68, 445, 240]\ntail: [225, 68, 445, 240]\nfur_color: [65, 72, 199, 235]\nbody_proportions: [225, 68, 445, 240]']
+MLLM regions: {'head': [(65, 72, 199, 235)], 'ears': [(225, 68, 445, 240)], 'tail': [(225, 68, 445, 240)], 'fur_color': [(65, 72, 199, 235)], 'body_proportions': [(225, 68, 445, 240)]}
+类别 Shetland Sheepdog 树结构构建完成，包含 5 个区域
+处理类别: Pembroke
+MLLM reply bounding box: ['head: [106, 45, 267, 220]\nears: [104, 45, 267, 110]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [100, 100, 490, 270]\nbody_proportions: [100, 100, 490, 270]']
+MLLM regions: {'head': [(106, 45, 267, 220)], 'ears': [(104, 45, 267, 110)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(100, 100, 490, 270)], 'body_proportions': [(100, 100, 490, 270)]}
+ 13%|█▎        | 16/119 [13:32<1:24:33, 49.26s/it] 14%|█▍        | 17/119 [14:15<1:20:14, 47.20s/it] 15%|█▌        | 18/119 [15:18<1:27:32, 52.00s/it] 16%|█▌        | 19/119 [16:05<1:24:15, 50.55s/it] 17%|█▋        | 20/119 [16:46<1:18:44, 47.73s/it] 18%|█▊        | 21/119 [17:33<1:17:21, 47.36s/it] 18%|█▊        | 22/119 [18:25<1:18:56, 48.83s/it] 19%|█▉        | 23/119 [19:18<1:20:05, 50.06s/it] 20%|██        | 24/119 [20:11<1:20:33, 50.88s/it] 21%|██        | 25/119 [21:00<1:18:56, 50.38s/it] 22%|██▏       | 26/119 [21:35<1:10:51, 45.71s/it] 23%|██▎       | 27/119 [22:27<1:13:13, 47.75s/it] 24%|██▎       | 28/119 [23:18<1:13:38, 48.55s/it] 24%|██▍       | 29/119 [24:16<1:17:22, 51.58s/it] 25%|██▌       | 30/119 [25:17<1:20:41, 54.40s/it] 26%|██▌       | 31/119 [26:06<1:17:11, 52.63s/it]类别 Pembroke 树结构构建完成，包含 5 个区域
+处理类别: Chesapeake Bay Retriever
+MLLM reply bounding box: ['head: [116, 197, 278, 360]\nears: [112, 200, 160, 300]\ntail: [200, 300, 364, 504]\nfur_color: [100, 200, 364, 504]\nbody_proportions: [100, 200, 364, 504]']
+MLLM regions: {'head': [(116, 197, 278, 360)], 'ears': [(112, 200, 160, 300)], 'tail': [(200, 300, 364, 500)], 'fur_color': [(100, 200, 364, 500)], 'body_proportions': [(100, 200, 364, 500)]}
+类别 Chesapeake Bay Retriever 树结构构建完成，包含 5 个区域
+处理类别: Pekinese
+MLLM reply bounding box: ['head: [86, 144, 180, 250]\nears: [100, 190, 180, 250]\ntail: [240, 85, 380, 270]\nfur_color_distribution: [89, 145, 380, 350]\nbody_proportions: [100, 250, 370, 350]\ndistinctive_markings: [100, 250, 370, 350]']
+MLLM regions: {'head': [(86, 144, 180, 250)], 'ears': [(100, 190, 180, 250)], 'tail': [(240, 85, 380, 270)], 'fur_color_distribution': [(89, 145, 380, 350)], 'body_proportions': [(100, 250, 370, 350)], 'distinctive_markings': [(100, 250, 370, 350)]}
+类别 Pekinese 树结构构建完成，包含 6 个区域
+处理类别: Saluki
+MLLM reply bounding box: ['head: [100, 40, 265, 200]\nears: [100, 40, 265, 200]\ntail: [200, 150, 460, 260]\nfur_color_distribution: [50, 100, 460, 370]\nbody_proportions: [50, 100, 460, 370]']
+MLLM regions: {'head': [(100, 40, 265, 200)], 'ears': [(100, 40, 265, 200)], 'tail': [(200, 150, 460, 260)], 'fur_color_distribution': [(50, 100, 460, 370)], 'body_proportions': [(50, 100, 460, 370)]}
+类别 Saluki 树结构构建完成，包含 5 个区域
+处理类别: Pug
+MLLM reply bounding box: ['head: [106, 26, 392, 230]\nears: [106, 55, 200, 150]\ntail: [200, 150, 270, 250]\nfur_color: [0, 150, 200, 364]\nbody_proportions: [200, 250, 300, 364]']
+MLLM regions: {'head': [(106, 26, 392, 230)], 'ears': [(106, 55, 200, 150)], 'tail': [(200, 150, 270, 250)], 'fur_color': [(0, 150, 200, 364)], 'body_proportions': [(200, 250, 300, 364)]}
+类别 Pug 树结构构建完成，包含 5 个区域
+处理类别: Irish Setter
+MLLM reply bounding box: ['head: [186, 119, 250, 215]\nears: [200, 119, 250, 180]\ntail: [220, 38, 315, 200]\nfur_color: [189, 100, 310, 320]\nbody_proportions: [190, 100, 310, 320]\ndistinctive_markings: [190, 100, 310, 320]']
+MLLM regions: {'head': [(186, 119, 250, 215)], 'ears': [(200, 119, 250, 180)], 'tail': [(220, 38, 315, 200)], 'fur_color': [(189, 100, 310, 320)], 'body_proportions': [(190, 100, 310, 320)], 'distinctive_markings': [(190, 100, 310, 320)]}
+类别 Irish Setter 树结构构建完成，包含 6 个区域
+处理类别: English Springer Spaniel
+MLLM reply bounding box: ['head: [286, 56, 392, 178]\nears: [290, 57, 392, 120]\ntail: [340, 178, 383, 205]\nbody: [254, 120, 392, 350]\nfur_color: [254, 120, 392, 350]\nface_mask: [294, 60, 382, 120]']
+MLLM regions: {'head': [(286, 56, 392, 178)], 'ears': [(290, 57, 392, 120)], 'tail': [(340, 178, 383, 205)], 'body': [(254, 120, 392, 350)], 'fur_color': [(254, 120, 392, 350)], 'face_mask': [(294, 60, 382, 120)]}
+类别 English Springer Spaniel 树结构构建完成，包含 6 个区域
+处理类别: Labrador Retriever
+MLLM reply bounding box: ['head: [169, 62, 322, 180]\nears: [171, 68, 318, 160]\ntail: [299, 155, 415, 245]\nfur_color: [168, 150, 315, 255]\nbody_proportions: [150, 150, 315, 325]\ndistinctive_markings: [168, 150, 315, 255]']
+MLLM regions: {'head': [(169, 62, 322, 180)], 'ears': [(171, 68, 318, 160)], 'tail': [(299, 155, 415, 245)], 'fur_color': [(168, 150, 315, 255)], 'body_proportions': [(150, 150, 315, 325)], 'distinctive_markings': [(168, 150, 315, 255)]}
+类别 Labrador Retriever 树结构构建完成，包含 6 个区域
+处理类别: Toy Terrier
+MLLM reply bounding box: ['head: [146, 38, 300, 190]\nears: [171, 40, 293, 110]\ntail: [298, 240, 351, 364]\nfur_color_distribution: [188, 180, 335, 364]\nbody_proportions: [188, 180, 335, 364]\ndistinctive_markings: [188, 180, 335, 364]']
+MLLM regions: {'head': [(146, 38, 300, 190)], 'ears': [(171, 40, 293, 110)], 'tail': [(298, 240, 351, 364)], 'fur_color_distribution': [(188, 180, 335, 364)], 'body_proportions': [(188, 180, 335, 364)], 'distinctive_markings': [(188, 180, 335, 364)]}
+类别 Toy Terrier 树结构构建完成，包含 6 个区域
+处理类别: German Shepard
+MLLM reply bounding box: ['head: [69, 130, 225, 300]\nears: [195, 75, 250, 200]\ntail: [250, 280, 364, 498]\nfur_color_distribution: [140, 360, 250, 500]\nbody_proportions: [140, 250, 364, 500]']
+MLLM regions: {'head': [(69, 130, 225, 300)], 'ears': [(195, 75, 250, 200)], 'tail': [(250, 280, 364, 498)], 'fur_color_distribution': [(140, 360, 250, 500)], 'body_proportions': [(140, 250, 364, 500)]}
+类别 German Shepard 树结构构建完成，包含 5 个区域
+处理类别: Scotch Terrier
+MLLM reply bounding box: ['head: [34, 78, 142, 195]\nears: [50, 40, 130, 90]\nfur_color: [0, 160, 210, 350]\nbody_proportions: [0, 250, 180, 490]']
+MLLM regions: {'head': [(34, 78, 142, 195)], 'ears': [(50, 40, 130, 90)], 'fur_color': [(0, 160, 210, 350)], 'body_proportions': [(0, 250, 180, 490)]}
+类别 Scotch Terrier 树结构构建完成，包含 4 个区域
+处理类别: EntleBucher
+MLLM reply bounding box: ['head: [160, 130, 515, 345]\nears: [199, 135, 513, 287]\ntail: [134, 698, 465, 878]\nfur_color_distribution: [134, 330, 465, 878]\nbody_proportions: [134, 330, 465, 878]\ndistinctive_markings: [134, 330, 465, 878]']
+MLLM regions: {'head': [(160, 130, 515, 345)], 'ears': [(199, 135, 513, 287)], 'tail': [(134, 698, 465, 878)], 'fur_color_distribution': [(134, 330, 465, 878)], 'body_proportions': [(134, 330, 465, 878)], 'distinctive_markings': [(134, 330, 465, 878)]}
+类别 EntleBucher 树结构构建完成，包含 6 个区域
+处理类别: German Short-haired Pointer
+MLLM reply bounding box: ['head: [168, 28, 335, 180]\nears: [199, 38, 330, 148]\ntail: [340, 60, 453, 153]\nfur_color: [149, 100, 425, 364]\nbody_proportions: [149, 100, 425, 364]']
+MLLM regions: {'head': [(168, 28, 335, 180)], 'ears': [(199, 38, 330, 148)], 'tail': [(340, 60, 453, 153)], 'fur_color': [(149, 100, 425, 364)], 'body_proportions': [(149, 100, 425, 364)]}
+类别 German Short-haired Pointer 树结构构建完成，包含 5 个区域
+处理类别: Standard Schnauzer
+MLLM reply bounding box: ['head: [216, 22, 401, 210]\nears: [216, 22, 401, 210]\ntail: [418, 398, 550, 515]\nfur_color_distribution: [216, 210, 549, 532]\nbody_proportions: [216, 210, 549, 532]\ndistinctive_markings: [216, 210, 549, 532]']
+MLLM regions: {'head': [(216, 22, 401, 210)], 'ears': [(216, 22, 401, 210)], 'tail': [(418, 398, 550, 515)], 'fur_color_distribution': [(216, 210, 549, 525)], 'body_proportions': [(216, 210, 549, 525)], 'distinctive_markings': [(216, 210, 549, 525)]}
+类别 Standard Schnauzer 树结构构建完成，包含 6 个区域
+处理类别: Miniature Schnauzer
+MLLM reply bounding box: ['head: [68, 26, 425, 316]\nears: [74, 28, 425, 175]\nmuzzle: [140, 168, 295, 309]\neyes: [179, 115, 204, 137], [289, 119, 313, 141]\nfur_color: [100, 28, 399, 364]\nbody_proportions: [150, 290, 250, 364]\ntail: [200, 150, 270, 250]']
+MLLM regions: {'head': [(68, 26, 425, 316)], 'ears': [(74, 28, 425, 175)], 'muzzle': [(140, 168, 295, 309)], 'eyes': [(179, 115, 204, 137), (289, 119, 313, 141)], 'fur_color': [(100, 28, 399, 364)], 'body_proportions': [(150, 290, 250, 364)], 'tail': [(200, 150, 270, 250)]}
+类别 Miniature Schnauzer 树结构构建完成，包含 7 个区域
+处理类别: Shih-Tzu
+MLLM reply bounding box: ['head: [168, 100, 340, 210]\nears: [170, 100, 230, 190], [280, 100, 340, 190]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [168, 100, 340, 210]\nbody_proportions: [168, 100, 340, 210]\ndistinctive_markings: [168, 100, 340, 210]']
+MLLM regions: {'head': [(168, 100, 340, 210)], 'ears': [(170, 100, 230, 190), (280, 100, 340, 190)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(168, 100, 340, 210)], 'body_proportions': [(168, 100, 340, 210)], 'distinctive_markings': [(168, 100, 340, 210)]}
+类别 Shih-Tzu 树结构构建完成，包含 6 个区域
+处理类别: Brittany
+ 27%|██▋       | 32/119 [27:01<1:17:38, 53.55s/it] 28%|██▊       | 33/119 [27:46<1:12:46, 50.77s/it] 29%|██▊       | 34/119 [28:39<1:13:10, 51.66s/it] 29%|██▉       | 35/119 [29:22<1:08:36, 49.01s/it] 30%|███       | 36/119 [30:04<1:04:51, 46.89s/it] 31%|███       | 37/119 [30:48<1:02:44, 45.90s/it] 32%|███▏      | 38/119 [31:48<1:07:35, 50.07s/it] 33%|███▎      | 39/119 [32:26<1:02:14, 46.68s/it] 34%|███▎      | 40/119 [33:16<1:02:33, 47.51s/it] 34%|███▍      | 41/119 [33:57<59:05, 45.46s/it]   35%|███▌      | 42/119 [34:38<56:56, 44.36s/it] 36%|███▌      | 43/119 [35:18<54:16, 42.85s/it] 37%|███▋      | 44/119 [36:12<57:57, 46.37s/it] 38%|███▊      | 45/119 [37:03<58:43, 47.61s/it] 39%|███▊      | 46/119 [37:43<55:20, 45.49s/it] 39%|███▉      | 47/119 [38:24<52:47, 44.00s/it]MLLM reply bounding box: ['head: [156, 1, 372, 260]\nears: [155, 1, 372, 260]\ntail: [368, 1, 475, 195]\nfur_color_distribution: [1, 1, 475, 359]\nbody_proportions: [1, 1, 475, 359]\ndistinctive_markings: [1, 1, 475, 359]']
+MLLM regions: {'head': [(156, 1, 372, 260)], 'ears': [(155, 1, 372, 260)], 'tail': [(368, 1, 475, 195)], 'fur_color_distribution': [(1, 1, 475, 359)], 'body_proportions': [(1, 1, 475, 359)], 'distinctive_markings': [(1, 1, 475, 359)]}
+类别 Brittany 树结构构建完成，包含 6 个区域
+处理类别: Lhasa
+MLLM reply bounding box: ['head: [100, 1, 376, 210]\nears: [100, 1, 376, 210]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [100, 1, 376, 210]\nbody_proportions: [100, 1, 376, 210]']
+MLLM regions: {'head': [(100, 1, 376, 210)], 'ears': [(100, 1, 376, 210)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(100, 1, 376, 210)], 'body_proportions': [(100, 1, 376, 210)]}
+类别 Lhasa 树结构构建完成，包含 5 个区域
+处理类别: Australian Terrier
+MLLM reply bounding box: ['head: [60, 100, 320, 300]\nears: [120, 15, 270, 100]\ntail: [280, 110, 500, 270]\nfur_color_distribution: [100, 100, 300, 300]\nbody_proportions: [100, 100, 300, 300]\ndistinctive_markings: [100, 100, 300, 300]']
+MLLM regions: {'head': [(60, 100, 320, 300)], 'ears': [(120, 15, 270, 100)], 'tail': [(280, 110, 500, 270)], 'fur_color_distribution': [(100, 100, 300, 300)], 'body_proportions': [(100, 100, 300, 300)], 'distinctive_markings': [(100, 100, 300, 300)]}
+类别 Australian Terrier 树结构构建完成，包含 6 个区域
+处理类别: Sealyham Terrier
+MLLM reply bounding box: ['head: [34, 22, 142, 100]\nears: [50, 40, 130, 90]\ntail: [200, 60, 265, 130]\nfur_color: [34, 22, 265, 195]\nbody_proportions: [34, 100, 265, 195]']
+MLLM regions: {'head': [(34, 22, 142, 100)], 'ears': [(50, 40, 130, 90)], 'tail': [(200, 60, 265, 130)], 'fur_color': [(34, 22, 265, 195)], 'body_proportions': [(34, 100, 265, 195)]}
+类别 Sealyham Terrier 树结构构建完成，包含 5 个区域
+处理类别: Welsh Springer Spaniel
+MLLM reply bounding box: ['head: [176, 140, 308, 270]\nears: [174, 140, 308, 270]\ntail: [200, 70, 338, 160]\nfur_color_distribution: [176, 70, 338, 160]\nbody_proportions: [176, 70, 338, 160]']
+MLLM regions: {'head': [(176, 140, 308, 270)], 'ears': [(174, 140, 308, 270)], 'tail': [(200, 70, 338, 160)], 'fur_color_distribution': [(176, 70, 338, 160)], 'body_proportions': [(176, 70, 338, 160)]}
+类别 Welsh Springer Spaniel 树结构构建完成，包含 5 个区域
+处理类别: Cocker Spaniel
+MLLM reply bounding box: ['head: [100, 60, 255, 245]\nears: [175, 100, 250, 180]\ntail: [300, 200, 370, 250]\nfur_color: [175, 100, 455, 330]\nbody_proportions: [100, 250, 460, 330]']
+MLLM regions: {'head': [(100, 60, 255, 245)], 'ears': [(175, 100, 250, 180)], 'tail': [(300, 200, 370, 250)], 'fur_color': [(175, 100, 455, 330)], 'body_proportions': [(100, 250, 460, 330)]}
+类别 Cocker Spaniel 树结构构建完成，包含 5 个区域
+处理类别: Appenzeller
+MLLM reply bounding box: ['head: [196, 100, 390, 278]\nears: [340, 78, 435, 190]\ntail: [100, 18, 290, 100]\nfur_color_distribution: [100, 20, 390, 278]\nbody_proportions: [72, 18, 435, 278]\ndistinctive_markings: [196, 100, 390, 278]']
+MLLM regions: {'head': [(196, 100, 390, 278)], 'ears': [(340, 78, 435, 190)], 'tail': [(100, 18, 290, 100)], 'fur_color_distribution': [(100, 20, 390, 278)], 'body_proportions': [(72, 18, 435, 278)], 'distinctive_markings': [(196, 100, 390, 278)]}
+类别 Appenzeller 树结构构建完成，包含 6 个区域
+处理类别: Redbone
+MLLM reply bounding box: ['head: [126, 25, 406, 294]\nears: [128, 100, 175, 256], [324, 100, 406, 270]\ntail: [200, 150, 270, 250]\nfur_color: [150, 270, 356, 364]\nbody_proportions: [150, 270, 356, 364]']
+MLLM regions: {'head': [(126, 25, 406, 294)], 'ears': [(128, 100, 175, 256), (324, 100, 406, 270)], 'tail': [(200, 150, 270, 250)], 'fur_color': [(150, 270, 356, 364)], 'body_proportions': [(150, 270, 356, 364)]}
+类别 Redbone 树结构构建完成，包含 5 个区域
+处理类别: African Hunting Dog
+MLLM reply bounding box: ['head: [112, 106, 230, 245]\nears: [185, 128, 245, 185]\ntail: [265, 76, 408, 210]\nfur_color_distribution: [100, 100, 300, 200]\nbody_proportions: [150, 150, 300, 250]\ndistinctive_markings: [200, 100, 300, 150]']
+MLLM regions: {'head': [(112, 106, 230, 245)], 'ears': [(185, 128, 245, 185)], 'tail': [(265, 76, 408, 210)], 'fur_color_distribution': [(100, 100, 300, 200)], 'body_proportions': [(150, 150, 300, 250)], 'distinctive_markings': [(200, 100, 300, 150)]}
+类别 African Hunting Dog 树结构构建完成，包含 6 个区域
+处理类别: Toy Poodle
+MLLM reply bounding box: ['head: [260, 60, 448, 200]\nears: [130, 90, 200, 150]\ntail: [130, 90, 200, 150]\nfur_color: [130, 90, 200, 150]\nbody_proportions: [130, 90, 200, 150]']
+MLLM regions: {'head': [(260, 60, 448, 200)], 'ears': [(130, 90, 200, 150)], 'tail': [(130, 90, 200, 150)], 'fur_color': [(130, 90, 200, 150)], 'body_proportions': [(130, 90, 200, 150)]}
+类别 Toy Poodle 树结构构建完成，包含 5 个区域
+处理类别: Weimaraner
+MLLM reply bounding box: ['head: [34, 46, 142, 195]\nears: [26, 48, 154, 119]\ntail: [200, 150, 270, 250]\nfur_color: [2, 140, 279, 476]\nbody_proportions: [10, 140, 279, 476]']
+MLLM regions: {'head': [(34, 46, 142, 195)], 'ears': [(26, 48, 154, 119)], 'tail': [(200, 150, 270, 250)], 'fur_color': [(2, 140, 279, 476)], 'body_proportions': [(10, 140, 279, 476)]}
+类别 Weimaraner 树结构构建完成，包含 5 个区域
+处理类别: Cairn
+MLLM reply bounding box: ['head: [34, 78, 142, 195]\nears: [50, 40, 130, 90]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [60, 100, 300, 300]\nbody_proportions: [50, 300, 300, 450]']
+MLLM regions: {'head': [(34, 78, 142, 195)], 'ears': [(50, 40, 130, 90)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(60, 100, 300, 300)], 'body_proportions': [(50, 300, 300, 450)]}
+类别 Cairn 树结构构建完成，包含 5 个区域
+处理类别: Dingo
+MLLM reply bounding box: ['head: [416, 222, 500, 305]\nears: [418, 224, 496, 260]\ntail: [248, 330, 340, 372]\nfur_color: [248, 278, 562, 388]\nbody_proportions: [250, 278, 562, 388]\ndistinctive_markings: [418, 224, 496, 260]']
+MLLM regions: {'head': [(416, 222, 500, 305)], 'ears': [(418, 224, 496, 260)], 'tail': [(248, 330, 340, 372)], 'fur_color': [(248, 278, 562, 388)], 'body_proportions': [(250, 278, 562, 388)], 'distinctive_markings': [(418, 224, 496, 260)]}
+类别 Dingo 树结构构建完成，包含 6 个区域
+处理类别: Norfolk Terrier
+MLLM reply bounding box: ['head: [146, 92, 270, 275]\nears: [149, 92, 270, 275]\ntail: [255, 89, 318, 210]\nfur_color: [146, 92, 318, 275]\nbody_proportions: [146, 92, 318, 275]\ndistinctive_markings: [146, 92, 318, 275]']
+MLLM regions: {'head': [(146, 92, 270, 275)], 'ears': [(149, 92, 270, 275)], 'tail': [(255, 89, 318, 210)], 'fur_color': [(146, 92, 318, 275)], 'body_proportions': [(146, 92, 318, 275)], 'distinctive_markings': [(146, 92, 318, 275)]}
+类别 Norfolk Terrier 树结构构建完成，包含 6 个区域
+处理类别: Miniature Poodle
+MLLM reply bounding box: ['head: [160, 108, 275, 205]\nears: [180, 108, 275, 205]\ntail: [338, 168, 435, 352]\nfur_color: [158, 108, 435, 364]\nbody_proportions: [158, 108, 435, 364]']
+MLLM regions: {'head': [(160, 108, 275, 205)], 'ears': [(180, 108, 275, 205)], 'tail': [(338, 168, 435, 352)], 'fur_color': [(158, 108, 435, 364)], 'body_proportions': [(158, 108, 435, 364)]}
+类别 Miniature Poodle 树结构构建完成，包含 5 个区域
+处理类别: Doberman
+MLLM reply bounding box: ['head: [136, 140, 300, 364]\nears: [158, 58, 323, 202]\ntail: [480, 174, 504, 200]\nfur_color: [136, 140, 300, 364]\nbody_proportions: [136, 140, 300, 364]']
+MLLM regions: {'head': [(136, 140, 300, 364)], 'ears': [(158, 58, 323, 202)], 'tail': [(480, 174, 500, 200)], 'fur_color': [(136, 140, 300, 364)], 'body_proportions': [(136, 140, 300, 364)]}
+类别 Doberman 树结构构建完成，包含 5 个区域
+处理类别: Mexican Hairless
+ 40%|████      | 48/119 [39:17<55:23, 46.80s/it] 41%|████      | 49/119 [40:01<53:44, 46.06s/it] 42%|████▏     | 50/119 [40:43<51:28, 44.76s/it] 43%|████▎     | 51/119 [41:30<51:22, 45.32s/it] 44%|████▎     | 52/119 [42:15<50:37, 45.33s/it] 45%|████▍     | 53/119 [43:08<52:26, 47.68s/it] 45%|████▌     | 54/119 [44:05<54:33, 50.36s/it] 46%|████▌     | 55/119 [44:57<54:14, 50.85s/it] 47%|████▋     | 56/119 [45:33<48:43, 46.40s/it] 48%|████▊     | 57/119 [46:42<54:57, 53.18s/it] 49%|████▊     | 58/119 [47:38<55:03, 54.15s/it] 50%|████▉     | 59/119 [48:26<52:19, 52.33s/it] 50%|█████     | 60/119 [49:04<47:04, 47.87s/it] 51%|█████▏    | 61/119 [49:55<47:10, 48.80s/it] 52%|█████▏    | 62/119 [50:50<48:14, 50.78s/it] 53%|█████▎    | 63/119 [51:29<44:00, 47.15s/it]MLLM reply bounding box: ['head: [116, 78, 235, 195]\nears: [122, 80, 230, 140]\ntail: [380, 30, 504, 110]\nbody: [119, 78, 460, 349]\nfur_color: [120, 78, 460, 349]\nlegs: [119, 180, 460, 349]']
+MLLM regions: {'head': [(116, 78, 235, 195)], 'ears': [(122, 80, 230, 140)], 'tail': [(380, 30, 500, 110)], 'body': [(119, 78, 460, 349)], 'fur_color': [(120, 78, 460, 349)], 'legs': [(119, 180, 460, 349)]}
+类别 Mexican Hairless 树结构构建完成，包含 6 个区域
+处理类别: Groenendael
+MLLM reply bounding box: ['head: [160, 55, 300, 190]\nears: [190, 55, 300, 120]\ntail: [70, 198, 170, 260]\nfur_color: [10, 10, 500, 350]\nbody_proportions: [100, 100, 400, 300]']
+MLLM regions: {'head': [(160, 55, 300, 190)], 'ears': [(190, 55, 300, 120)], 'tail': [(70, 198, 170, 260)], 'fur_color': [(10, 10, 500, 350)], 'body_proportions': [(100, 100, 400, 300)]}
+类别 Groenendael 树结构构建完成，包含 5 个区域
+处理类别: Bloodhound
+MLLM reply bounding box: ['head: [62, 1, 364, 359]\nears: [59, 60, 165, 260]\nmuzzle: [149, 238, 262, 332]\nbody: [288, 86, 504, 364]\nfur_color: [1, 1, 504, 364]']
+MLLM regions: {'head': [(62, 1, 364, 359)], 'ears': [(59, 60, 165, 260)], 'muzzle': [(149, 238, 262, 332)], 'body': [(288, 86, 500, 364)], 'fur_color': [(1, 1, 500, 364)]}
+类别 Bloodhound 树结构构建完成，包含 5 个区域
+处理类别: Bernese Mountain Dog
+MLLM reply bounding box: ['head: [34, 78, 142, 195]\nears: [50, 40, 130, 90]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [34, 195, 270, 496]\nbody_proportions: [34, 270, 270, 496]']
+MLLM regions: {'head': [(34, 78, 142, 195)], 'ears': [(50, 40, 130, 90)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(34, 195, 270, 496)], 'body_proportions': [(34, 270, 270, 496)]}
+类别 Bernese Mountain Dog 树结构构建完成，包含 5 个区域
+处理类别: Great Dane
+MLLM reply bounding box: ['head: [136, 80, 252, 180]\nears: [135, 90, 198, 140]\ntail: [200, 150, 270, 250]\nbody: [93, 185, 222, 390]\nlegs: [100, 310, 162, 495]']
+MLLM regions: {'head': [(136, 80, 252, 180)], 'ears': [(135, 90, 198, 140)], 'tail': [(200, 150, 270, 250)], 'body': [(93, 185, 222, 390)], 'legs': [(100, 310, 162, 495)]}
+类别 Great Dane 树结构构建完成，包含 5 个区域
+处理类别: Airedale
+MLLM reply bounding box: ['head: [186, 32, 320, 220]\nears: [185, 136, 240, 200]\ntail: [32, 210, 180, 345]\nfur_color_distribution: [100, 190, 200, 280]\nbody_proportions: [150, 200, 300, 350]\ndistinctive_markings: [170, 290, 210, 320]']
+MLLM regions: {'head': [(186, 32, 320, 220)], 'ears': [(185, 136, 240, 200)], 'tail': [(32, 210, 180, 345)], 'fur_color_distribution': [(100, 190, 200, 280)], 'body_proportions': [(150, 200, 300, 350)], 'distinctive_markings': [(170, 290, 210, 320)]}
+类别 Airedale 树结构构建完成，包含 6 个区域
+处理类别: Pomeranian
+MLLM reply bounding box: ['head: [146, 25, 298, 120]\nears: [150, 30, 200, 80]\ntail: [250, 100, 415, 200]\nfur_color: [148, 100, 350, 230]\nbody_shape: [150, 120, 350, 230]\nneck_thickness: [160, 100, 250, 150]']
+MLLM regions: {'head': [(146, 25, 298, 120)], 'ears': [(150, 30, 200, 80)], 'tail': [(250, 100, 415, 200)], 'fur_color': [(148, 100, 350, 230)], 'body_shape': [(150, 120, 350, 230)], 'neck_thickness': [(160, 100, 250, 150)]}
+类别 Pomeranian 树结构构建完成，包含 6 个区域
+处理类别: Bouvier des Flandres
+MLLM reply bounding box: ['head: [126, 165, 227, 359]\nears: [126, 165, 227, 359]\ntail: [126, 165, 227, 359]\nfur_color_distribution: [126, 165, 227, 359]\nbody_proportions: [126, 165, 227, 359]']
+MLLM regions: {'head': [(126, 165, 227, 359)], 'ears': [(126, 165, 227, 359)], 'tail': [(126, 165, 227, 359)], 'fur_color_distribution': [(126, 165, 227, 359)], 'body_proportions': [(126, 165, 227, 359)]}
+类别 Bouvier des Flandres 树结构构建完成，包含 5 个区域
+处理类别: Irish Wolfhound
+MLLM reply bounding box: ['head: [96, 85, 180, 205]\nears: [100, 90, 175, 150]\ntail: [250, 150, 360, 300]\nfur_color: [100, 80, 360, 300]\nbody_proportions: [100, 80, 360, 300]']
+MLLM regions: {'head': [(96, 85, 180, 205)], 'ears': [(100, 90, 175, 150)], 'tail': [(250, 150, 360, 300)], 'fur_color': [(100, 80, 360, 300)], 'body_proportions': [(100, 80, 360, 300)]}
+类别 Irish Wolfhound 树结构构建完成，包含 5 个区域
+处理类别: Greater Swiss Mountain Dog
+MLLM reply bounding box: ['head: [160, 180, 820, 650]\nears: [200, 200, 810, 500]\ntail: [750, 850, 960, 1070]\nfur_color_distribution: [100, 200, 850, 850]\nbody_proportions: [100, 300, 850, 600]\ndistinctive_markings: [300, 300, 750, 650]']
+MLLM regions: {'head': [(160, 180, 820, 650)], 'ears': [(200, 200, 810, 500)], 'tail': [(750, 850, 960, 1070)], 'fur_color_distribution': [(100, 200, 850, 850)], 'body_proportions': [(100, 300, 850, 600)], 'distinctive_markings': [(300, 300, 750, 650)]}
+类别 Greater Swiss Mountain Dog 树结构构建完成，包含 6 个区域
+处理类别: Siberian Husky
+MLLM reply bounding box: ['head: [100, 60, 200, 170]\nears: [145, 59, 208, 110]\ntail: [35, 53, 100, 140]\nfur_color: [50, 100, 200, 250]\nbody_proportions: [100, 150, 200, 250]\ndistinctive_markings: [100, 100, 200, 150]']
+MLLM regions: {'head': [(100, 60, 200, 170)], 'ears': [(145, 59, 208, 110)], 'tail': [(35, 53, 100, 140)], 'fur_color': [(50, 100, 200, 250)], 'body_proportions': [(100, 150, 200, 250)], 'distinctive_markings': [(100, 100, 200, 150)]}
+类别 Siberian Husky 树结构构建完成，包含 6 个区域
+处理类别: Briard
+MLLM reply bounding box: ['head: [160, 65, 364, 280]\nears: [162, 100, 220, 200], [280, 100, 364, 200]\ntail: [308, 220, 410, 295]\nfur_color_distribution: [20, 100, 400, 300]\nbody_proportions: [10, 100, 400, 300]']
+MLLM regions: {'head': [(160, 65, 364, 280)], 'ears': [(162, 100, 220, 200), (280, 100, 364, 200)], 'tail': [(308, 220, 410, 295)], 'fur_color_distribution': [(20, 100, 400, 300)], 'body_proportions': [(10, 100, 400, 300)]}
+类别 Briard 树结构构建完成，包含 5 个区域
+处理类别: Irish Terrier
+MLLM reply bounding box: ['head: [1, 65, 350, 359]\nears: [100, 150, 200, 230]\ntail: [300, 280, 418, 364]\nfur_color: [0, 150, 350, 364]\nbody_proportions: [0, 150, 350, 364]']
+MLLM regions: {'head': [(1, 65, 350, 359)], 'ears': [(100, 150, 200, 230)], 'tail': [(300, 280, 418, 364)], 'fur_color': [(0, 150, 350, 364)], 'body_proportions': [(0, 150, 350, 364)]}
+类别 Irish Terrier 树结构构建完成，包含 5 个区域
+处理类别: Bluetick
+MLLM reply bounding box: ['head: [65, 95, 220, 265]\nears: [140, 120, 220, 220]\ntail: [295, 109, 390, 180]\nbody: [300, 110, 504, 288]\nfur_color: [1, 130, 504, 364]']
+MLLM regions: {'head': [(65, 95, 220, 265)], 'ears': [(140, 120, 220, 220)], 'tail': [(295, 109, 390, 180)], 'body': [(300, 110, 500, 288)], 'fur_color': [(1, 130, 500, 364)]}
+类别 Bluetick 树结构构建完成，包含 5 个区域
+处理类别: English Setter
+MLLM reply bounding box: ['head: [100, 56, 294, 220]\nears: [78, 100, 140, 220]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [100, 100, 250, 350]\nbody_proportions: [100, 200, 250, 350]\ndistinctive_markings: [100, 100, 250, 350]']
+MLLM regions: {'head': [(100, 56, 294, 220)], 'ears': [(78, 100, 140, 220)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(100, 100, 250, 350)], 'body_proportions': [(100, 200, 250, 350)], 'distinctive_markings': [(100, 100, 250, 350)]}
+类别 English Setter 树结构构建完成，包含 6 个区域
+处理类别: Italian Greyhound
+MLLM reply bounding box: ['head: [106, 10, 325, 200]\nears: [115, 10, 325, 100]\ntail: [200, 340, 415, 490]\nbody: [10, 180, 315, 395]\nlegs: [100, 340, 415, 490]']
+MLLM regions: {'head': [(106, 10, 325, 200)], 'ears': [(115, 10, 325, 100)], 'tail': [(200, 340, 413, 490)], 'body': [(10, 180, 315, 395)], 'legs': [(100, 340, 413, 490)]}
+类别 Italian Greyhound 树结构构建完成，包含 5 个区域
+处理类别: Cardigan
+MLLM reply bounding box: ['head: [226, 99, 305, 198]\nears: [229, 101, 299, 147]\ntail: [220, 198, 300, 250]\nbody: [215, 147, 305, 255]\nfur_color: [215, 147, 305, 255]']
+ 54%|█████▍    | 64/119 [52:07<40:41, 44.39s/it] 55%|█████▍    | 65/119 [52:58<41:42, 46.35s/it] 55%|█████▌    | 66/119 [53:49<42:07, 47.69s/it] 56%|█████▋    | 67/119 [54:33<40:22, 46.59s/it] 57%|█████▋    | 68/119 [55:14<38:18, 45.07s/it] 58%|█████▊    | 69/119 [55:58<37:20, 44.80s/it] 59%|█████▉    | 70/119 [56:55<39:29, 48.36s/it] 60%|█████▉    | 71/119 [57:32<35:51, 44.82s/it] 61%|██████    | 72/119 [58:23<36:45, 46.92s/it] 61%|██████▏   | 73/119 [59:23<38:46, 50.57s/it] 62%|██████▏   | 74/119 [1:00:18<39:01, 52.03s/it] 63%|██████▎   | 75/119 [1:01:13<38:45, 52.86s/it] 64%|██████▍   | 76/119 [1:01:54<35:27, 49.47s/it] 65%|██████▍   | 77/119 [1:02:30<31:45, 45.38s/it] 66%|██████▌   | 78/119 [1:03:13<30:29, 44.62s/it] 66%|██████▋   | 79/119 [1:03:52<28:37, 42.94s/it]MLLM regions: {'head': [(226, 99, 305, 198)], 'ears': [(229, 101, 299, 147)], 'tail': [(220, 198, 300, 250)], 'body': [(215, 147, 305, 255)], 'fur_color': [(215, 147, 305, 255)]}
+类别 Cardigan 树结构构建完成，包含 5 个区域
+处理类别: Gordon Setter
+MLLM reply bounding box: ['head: [196, 102, 280, 200]\nears: [198, 110, 278, 190]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [195, 100, 280, 200]\nbody_proportions: [195, 100, 280, 200]\ndistinctive_markings: [195, 100, 280, 200]']
+MLLM regions: {'head': [(196, 102, 280, 200)], 'ears': [(198, 110, 278, 190)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(195, 100, 280, 200)], 'body_proportions': [(195, 100, 280, 200)], 'distinctive_markings': [(195, 100, 280, 200)]}
+类别 Gordon Setter 树结构构建完成，包含 6 个区域
+处理类别: Rottweiler
+MLLM reply bounding box: ['head: [126, 99, 290, 284]\nears: [129, 100, 290, 210]\ntail: [250, 208, 364, 410]\nfur_color_distribution: [10, 100, 364, 464]\nbody_proportions: [30, 100, 364, 464]\ndistinctive_markings: [100, 284, 270, 370]']
+MLLM regions: {'head': [(126, 99, 290, 284)], 'ears': [(129, 100, 290, 210)], 'tail': [(250, 208, 364, 410)], 'fur_color_distribution': [(10, 100, 364, 464)], 'body_proportions': [(30, 100, 364, 464)], 'distinctive_markings': [(100, 284, 270, 370)]}
+类别 Rottweiler 树结构构建完成，包含 6 个区域
+处理类别: Borzoi
+MLLM reply bounding box: ['head: [160, 60, 260, 170]\nears: [190, 130, 240, 180]\ntail: [320, 180, 440, 280]\nbody: [95, 140, 399, 355]\nneck: [180, 130, 300, 200]']
+MLLM regions: {'head': [(160, 60, 260, 170)], 'ears': [(190, 130, 240, 180)], 'tail': [(320, 180, 440, 280)], 'body': [(95, 140, 399, 355)], 'neck': [(180, 130, 300, 200)]}
+类别 Borzoi 树结构构建完成，包含 5 个区域
+处理类别: Rhodesian Ridgeback
+MLLM reply bounding box: ['head: [160, 10, 260, 80]\nears: [160, 10, 260, 80]\ntail: [380, 58, 504, 214]\nfur_color: [146, 65, 407, 295]\nbody_proportions: [146, 65, 407, 295]\ndistinctive_markings: [146, 65, 407, 295]']
+MLLM regions: {'head': [(160, 10, 260, 80)], 'ears': [(160, 10, 260, 80)], 'tail': [(380, 58, 500, 214)], 'fur_color': [(146, 65, 407, 295)], 'body_proportions': [(146, 65, 407, 295)], 'distinctive_markings': [(146, 65, 407, 295)]}
+类别 Rhodesian Ridgeback 树结构构建完成，包含 6 个区域
+处理类别: Silky Terrier
+MLLM reply bounding box: ['head: [60, 190, 359, 455]\nears: [80, 200, 200, 350]\ntail: [100, 20, 300, 150]\nfur_color_distribution: [10, 20, 350, 450]\nbody_proportions: [10, 20, 350, 450]']
+MLLM regions: {'head': [(60, 190, 359, 455)], 'ears': [(80, 200, 200, 350)], 'tail': [(100, 20, 300, 150)], 'fur_color_distribution': [(10, 20, 350, 450)], 'body_proportions': [(10, 20, 350, 450)]}
+类别 Silky Terrier 树结构构建完成，包含 5 个区域
+处理类别: Malamute
+MLLM reply bounding box: ['head: [200, 86, 300, 240]\nears: [205, 94, 295, 160]\ntail: [300, 210, 450, 388]\nfur_color_distribution: [100, 100, 350, 300]\nbody_proportions: [150, 150, 400, 300]\ndistinctive_markings: [200, 150, 300, 250]']
+MLLM regions: {'head': [(200, 86, 300, 240)], 'ears': [(205, 94, 295, 160)], 'tail': [(300, 210, 450, 388)], 'fur_color_distribution': [(100, 100, 350, 300)], 'body_proportions': [(150, 150, 400, 300)], 'distinctive_markings': [(200, 150, 300, 250)]}
+类别 Malamute 树结构构建完成，包含 6 个区域
+处理类别: Irish Water Spaniel
+MLLM reply bounding box: ['head: [69, 34, 270, 180]\nears: [100, 100, 180, 160]\ntail: [250, 50, 364, 150]\nfur_color: [70, 150, 320, 490]\nbody_proportions: [70, 150, 320, 490]']
+MLLM regions: {'head': [(69, 34, 270, 180)], 'ears': [(100, 100, 180, 160)], 'tail': [(250, 50, 364, 150)], 'fur_color': [(70, 150, 320, 490)], 'body_proportions': [(70, 150, 320, 490)]}
+类别 Irish Water Spaniel 树结构构建完成，包含 5 个区域
+处理类别: Affenpinscher
+MLLM reply bounding box: ['head: [176, 78, 240, 140]\nears: [179, 80, 239, 139]\ntail: [228, 120, 307, 306]\nfur_color: [189, 115, 283, 209]\nbody_proportions: [189, 115, 283, 209]\ndistinctive_markings: [190, 115, 283, 209]']
+MLLM regions: {'head': [(176, 78, 240, 140)], 'ears': [(179, 80, 239, 139)], 'tail': [(228, 120, 307, 306)], 'fur_color': [(189, 115, 283, 209)], 'body_proportions': [(189, 115, 283, 209)], 'distinctive_markings': [(190, 115, 283, 209)]}
+类别 Affenpinscher 树结构构建完成，包含 6 个区域
+处理类别: Old English Sheepdog
+MLLM reply bounding box: ['head: [165, 50, 314, 200]\nears: [165, 50, 314, 200]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [95, 150, 300, 360]\nbody_proportions: [100, 200, 300, 360]\ndistinctive_markings: [165, 150, 314, 200]']
+MLLM regions: {'head': [(165, 50, 314, 200)], 'ears': [(165, 50, 314, 200)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(95, 150, 300, 360)], 'body_proportions': [(100, 200, 300, 360)], 'distinctive_markings': [(165, 150, 314, 200)]}
+类别 Old English Sheepdog 树结构构建完成，包含 6 个区域
+处理类别: Samoyed
+MLLM reply bounding box: ['head: [216, 10, 368, 190]\nears: [216, 10, 368, 190]\ntail: [216, 10, 368, 190]\nfur_color_distribution: [190, 10, 425, 260]\nbody_proportions: [190, 10, 425, 260]\ndistinctive_markings: [216, 10, 368, 190]']
+MLLM regions: {'head': [(216, 10, 368, 190)], 'ears': [(216, 10, 368, 190)], 'tail': [(216, 10, 368, 190)], 'fur_color_distribution': [(190, 10, 425, 260)], 'body_proportions': [(190, 10, 425, 260)], 'distinctive_markings': [(216, 10, 368, 190)]}
+类别 Samoyed 树结构构建完成，包含 6 个区域
+处理类别: Ibizian Hound
+MLLM reply bounding box: ['head: [460, 50, 672, 220]\nears: [536, 50, 622, 120]\ntail: [0, 378, 158, 475]\nfur_color_distribution: [100, 170, 520, 532]\nbody_proportions: [120, 170, 520, 532]\ndistinctive_markings: [456, 365, 505, 404]']
+MLLM regions: {'head': [(460, 50, 672, 220)], 'ears': [(536, 50, 622, 120)], 'tail': [(0, 378, 158, 475)], 'fur_color_distribution': [(100, 170, 520, 532)], 'body_proportions': [(120, 170, 520, 532)], 'distinctive_markings': [(456, 365, 505, 404)]}
+类别 Ibizian Hound 树结构构建完成，包含 6 个区域
+处理类别: Chihuaha
+MLLM reply bounding box: ['head: [160, 30, 490, 200]\nears: [260, 0, 490, 120]\ntail: [180, 390, 270, 470]\nbody: [60, 390, 270, 470]\nlegs: [270, 330, 375, 470]']
+MLLM regions: {'head': [(160, 30, 490, 200)], 'ears': [(260, 0, 490, 120)], 'tail': [(180, 390, 270, 470)], 'body': [(60, 390, 270, 470)], 'legs': [(270, 330, 375, 470)]}
+类别 Chihuaha 树结构构建完成，包含 5 个区域
+处理类别: Norwegian Elkhound
+MLLM reply bounding box: ['head: [160, 35, 300, 160]\nears: [180, 35, 300, 80]\ntail: [250, 150, 320, 200]\nfur_color: [100, 50, 370, 200]\nbody_proportions: [100, 100, 370, 200]']
+MLLM regions: {'head': [(160, 35, 300, 160)], 'ears': [(180, 35, 300, 80)], 'tail': [(250, 150, 320, 200)], 'fur_color': [(100, 50, 370, 200)], 'body_proportions': [(100, 100, 370, 200)]}
+类别 Norwegian Elkhound 树结构构建完成，包含 5 个区域
+处理类别: Yorkshire Terrier
+MLLM reply bounding box: ['head: [100, 10, 496, 310]\nears: [97, 39, 228, 206]\ntail: [395, 245, 504, 364]\nfur_color: [189, 235, 504, 364]\nbody_proportions: [189, 235, 504, 364]']
+MLLM regions: {'head': [(100, 10, 496, 310)], 'ears': [(97, 39, 228, 206)], 'tail': [(395, 245, 500, 364)], 'fur_color': [(189, 235, 500, 364)], 'body_proportions': [(189, 235, 500, 364)]}
+类别 Yorkshire Terrier 树结构构建完成，包含 5 个区域
+处理类别: Wirehaired Fox Terrier
+MLLM reply bounding box: ['head: [136, 336, 250, 430]\nears: [130, 336, 249, 400]\ntail: [263, 300, 404, 497]\nfur_color: [38, 400, 199, 570]\nbody_shape: [199, 399, 404, 500]']
+MLLM regions: {'head': [(136, 336, 250, 430)], 'ears': [(130, 336, 249, 400)], 'tail': [(263, 300, 404, 497)], 'fur_color': [(38, 400, 199, 570)], 'body_shape': [(199, 399, 404, 500)]}
+类别 Wirehaired Fox Terrier 树结构构建完成，包含 5 个区域
+处理类别: Beagle
+ 67%|██████▋   | 80/119 [1:04:47<30:12, 46.48s/it] 68%|██████▊   | 81/119 [1:05:29<28:37, 45.21s/it] 69%|██████▉   | 82/119 [1:06:21<29:04, 47.14s/it] 70%|██████▉   | 83/119 [1:07:17<30:00, 50.02s/it] 71%|███████   | 84/119 [1:08:16<30:40, 52.57s/it] 71%|███████▏  | 85/119 [1:08:54<27:21, 48.27s/it] 72%|███████▏  | 86/119 [1:10:02<29:47, 54.16s/it] 73%|███████▎  | 87/119 [1:10:59<29:15, 54.85s/it] 74%|███████▍  | 88/119 [1:11:46<27:09, 52.56s/it] 75%|███████▍  | 89/119 [1:12:31<25:11, 50.39s/it] 76%|███████▌  | 90/119 [1:13:07<22:14, 46.03s/it] 76%|███████▋  | 91/119 [1:13:46<20:32, 44.02s/it] 77%|███████▋  | 92/119 [1:14:33<20:06, 44.70s/it] 78%|███████▊  | 93/119 [1:15:29<20:54, 48.25s/it] 79%|███████▉  | 94/119 [1:16:29<21:31, 51.67s/it]MLLM reply bounding box: ['head: [34, 78, 142, 195]\nears: [50, 40, 130, 90]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [100, 100, 200, 200]\nbody_proportions: [150, 200, 250, 300]\ndistinctive_markings: [100, 100, 200, 200]']
+MLLM regions: {'head': [(34, 78, 142, 195)], 'ears': [(50, 40, 130, 90)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(100, 100, 200, 200)], 'body_proportions': [(150, 200, 250, 300)], 'distinctive_markings': [(100, 100, 200, 200)]}
+类别 Beagle 树结构构建完成，包含 6 个区域
+处理类别: Keeshond
+MLLM reply bounding box: ['head: [60, 75, 190, 230]\nears: [80, 75, 180, 130]\ntail: [200, 65, 470, 180]\nfur_color: [60, 65, 470, 300]\nbody_shape: [60, 180, 470, 300]']
+MLLM regions: {'head': [(60, 75, 190, 230)], 'ears': [(80, 75, 180, 130)], 'tail': [(200, 65, 470, 180)], 'fur_color': [(60, 65, 470, 300)], 'body_shape': [(60, 180, 470, 300)]}
+类别 Keeshond 树结构构建完成，包含 5 个区域
+处理类别: Walker Hound
+MLLM reply bounding box: ['head: [65, 45, 210, 195]\nears: [130, 45, 265, 180]\ntail: [200, 45, 395, 150]\nfur_color_distribution: [100, 45, 395, 195]\nbody_proportions: [65, 45, 395, 240]\ndistinctive_markings: [190, 45, 230, 70]']
+MLLM regions: {'head': [(65, 45, 210, 195)], 'ears': [(130, 45, 265, 180)], 'tail': [(200, 45, 395, 150)], 'fur_color_distribution': [(100, 45, 395, 195)], 'body_proportions': [(65, 45, 395, 240)], 'distinctive_markings': [(190, 45, 230, 70)]}
+类别 Walker Hound 树结构构建完成，包含 6 个区域
+处理类别: Basenji
+MLLM reply bounding box: ['head: [100, 46, 364, 174]\nears: [100, 46, 364, 174]\ntail: [82, 65, 120, 147]\nfur_color_distribution: [100, 46, 364, 174]\nbody_proportions: [100, 46, 364, 174]\ndistinctive_markings: [100, 46, 364, 174]']
+MLLM regions: {'head': [(100, 46, 364, 174)], 'ears': [(100, 46, 364, 174)], 'tail': [(82, 65, 120, 147)], 'fur_color_distribution': [(100, 46, 364, 174)], 'body_proportions': [(100, 46, 364, 174)], 'distinctive_markings': [(100, 46, 364, 174)]}
+类别 Basenji 树结构构建完成，包含 6 个区域
+处理类别: Great Pyrenees
+MLLM reply bounding box: ['head: [160, 38, 327, 200]\nears: [190, 40, 327, 200]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [100, 100, 350, 350]\nbody_proportions: [100, 100, 350, 350]\ndistinctive_markings: [100, 100, 350, 350]']
+MLLM regions: {'head': [(160, 38, 327, 200)], 'ears': [(190, 40, 327, 200)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(100, 100, 350, 350)], 'body_proportions': [(100, 100, 350, 350)], 'distinctive_markings': [(100, 100, 350, 350)]}
+类别 Great Pyrenees 树结构构建完成，包含 6 个区域
+处理类别: Giant Schnauzer
+MLLM reply bounding box: ['head: [160, 50, 300, 150]\nears: [227, 50, 295, 90]\ntail: [270, 150, 320, 200]\nfur_color: [100, 100, 350, 300]\nbody_proportions: [120, 100, 320, 300]']
+MLLM regions: {'head': [(160, 50, 300, 150)], 'ears': [(227, 50, 295, 90)], 'tail': [(270, 150, 320, 200)], 'fur_color': [(100, 100, 350, 300)], 'body_proportions': [(120, 100, 320, 300)]}
+类别 Giant Schnauzer 树结构构建完成，包含 5 个区域
+处理类别: Papillon
+MLLM reply bounding box: ['head: [60, 100, 210, 290]\nears: [50, 40, 130, 90]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [30, 30, 280, 460]\nbody_proportions: [30, 280, 280, 460]\ndistinctive_markings: [100, 100, 200, 200]']
+MLLM regions: {'head': [(60, 100, 210, 290)], 'ears': [(50, 40, 130, 90)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(30, 30, 280, 460)], 'body_proportions': [(30, 280, 280, 460)], 'distinctive_markings': [(100, 100, 200, 200)]}
+类别 Papillon 树结构构建完成，包含 6 个区域
+处理类别: Otterhound
+MLLM reply bounding box: ['head: [34, 78, 142, 195]\nears: [50, 40, 130, 90]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [100, 100, 600, 300]\nbody_proportions: [150, 200, 600, 400]\ndistinctive_markings: [350, 100, 500, 250]']
+MLLM regions: {'head': [(34, 78, 142, 195)], 'ears': [(50, 40, 130, 90)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(100, 100, 600, 300)], 'body_proportions': [(150, 200, 600, 400)], 'distinctive_markings': [(350, 100, 500, 250)]}
+类别 Otterhound 树结构构建完成，包含 6 个区域
+处理类别: Border Terrier
+MLLM reply bounding box: ['head: [196, 20, 370, 170]\nears: [195, 20, 370, 170]\ntail: [0, 249, 210, 350]\nbody: [1, 160, 428, 364]\nfur_color: [1, 1, 428, 364]\nmuzzle: [200, 100, 300, 170]']
+MLLM regions: {'head': [(196, 20, 370, 170)], 'ears': [(195, 20, 370, 170)], 'tail': [(0, 249, 210, 350)], 'body': [(1, 160, 428, 364)], 'fur_color': [(1, 1, 428, 364)], 'muzzle': [(200, 100, 300, 170)]}
+类别 Border Terrier 树结构构建完成，包含 6 个区域
+处理类别: Bedlington Terrier
+MLLM reply bounding box: ['head: [162, 34, 280, 130]\nears: [162, 34, 280, 130]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [100, 100, 300, 300]\nbody_proportions: [140, 100, 300, 300]']
+MLLM regions: {'head': [(162, 34, 280, 130)], 'ears': [(162, 34, 280, 130)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(100, 100, 300, 300)], 'body_proportions': [(140, 100, 300, 300)]}
+类别 Bedlington Terrier 树结构构建完成，包含 5 个区域
+处理类别: Soft-coated Wheaten Terrier
+MLLM reply bounding box: ['head: [160, 100, 433, 325]\nears: [100, 130, 290, 230]\ntail: [100, 40, 390, 130]\nfur_color: [60, 40, 430, 320]\nbody_proportions: [60, 40, 430, 320]']
+MLLM regions: {'head': [(160, 100, 433, 325)], 'ears': [(100, 130, 290, 230)], 'tail': [(100, 40, 390, 130)], 'fur_color': [(60, 40, 430, 320)], 'body_proportions': [(60, 40, 430, 320)]}
+类别 Soft-coated Wheaten Terrier 树结构构建完成，包含 5 个区域
+处理类别: Kuvasz
+MLLM reply bounding box: ['head: [46, 65, 290, 225]\nears: [170, 100, 289, 170]\ntail: [200, 150, 270, 250]\nfur_color: [44, 65, 290, 225]\nbody_proportions: [100, 100, 310, 325]']
+MLLM regions: {'head': [(46, 65, 290, 225)], 'ears': [(170, 100, 289, 170)], 'tail': [(200, 150, 270, 250)], 'fur_color': [(44, 65, 290, 225)], 'body_proportions': [(100, 100, 310, 325)]}
+类别 Kuvasz 树结构构建完成，包含 5 个区域
+处理类别: Brabancon Griffon
+MLLM reply bounding box: ['head: [116, 100, 235, 190]\nears: [129, 105, 262, 155]\ntail: [180, 265, 292, 478]\nfur_color: [100, 170, 290, 470]\nbody_proportions: [100, 170, 290, 470]']
+MLLM regions: {'head': [(116, 100, 235, 190)], 'ears': [(129, 105, 262, 155)], 'tail': [(180, 265, 292, 478)], 'fur_color': [(100, 170, 290, 470)], 'body_proportions': [(100, 170, 290, 470)]}
+类别 Brabancon Griffon 树结构构建完成，包含 5 个区域
+处理类别: Vizsla
+MLLM reply bounding box: ['head: [106, 0, 310, 160]\nears: [109, 0, 168, 150]\ntail: [318, 110, 504, 250]\nfur_color: [40, 1, 504, 332]\nbody_proportions: [40, 1, 504, 332]\ndistinctive_markings: [100, 65, 175, 180]']
+MLLM regions: {'head': [(106, 0, 310, 160)], 'ears': [(109, 0, 168, 150)], 'tail': [(318, 110, 500, 250)], 'fur_color': [(40, 1, 500, 332)], 'body_proportions': [(40, 1, 500, 332)], 'distinctive_markings': [(100, 65, 175, 180)]}
+类别 Vizsla 树结构构建完成，包含 6 个区域
+处理类别: Scottish Deerhound
+MLLM reply bounding box: ['head: [116, 26, 242, 150]\nears: [180, 26, 242, 100]\ntail: [300, 135, 450, 240]\nfur_color_distribution: [100, 100, 300, 250]\nbody_proportions: [80, 100, 400, 250]\ndistinctive_markings: [100, 100, 200, 200]']
+MLLM regions: {'head': [(116, 26, 242, 150)], 'ears': [(180, 26, 242, 100)], 'tail': [(300, 135, 450, 240)], 'fur_color_distribution': [(100, 100, 300, 250)], 'body_proportions': [(80, 100, 400, 250)], 'distinctive_markings': [(100, 100, 200, 200)]}
+类别 Scottish Deerhound 树结构构建完成，包含 6 个区域
+处理类别: Collie
+MLLM reply bounding box: ['head: [100, 26, 300, 190]\nears: [100, 26, 300, 190]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [100, 100, 300, 200]\nbody_proportions: [100, 200, 300, 300]\ndistinctive_markings: [100, 100, 300, 200]']
+ 80%|███████▉  | 95/119 [1:17:29<21:41, 54.23s/it] 81%|████████  | 96/119 [1:18:32<21:46, 56.82s/it] 82%|████████▏ | 97/119 [1:19:24<20:16, 55.29s/it] 82%|████████▏ | 98/119 [1:20:19<19:19, 55.20s/it] 83%|████████▎ | 99/119 [1:21:12<18:11, 54.56s/it] 84%|████████▍ | 100/119 [1:21:49<15:36, 49.31s/it] 85%|████████▍ | 101/119 [1:22:39<14:55, 49.74s/it] 86%|████████▌ | 102/119 [1:23:29<14:04, 49.68s/it] 87%|████████▋ | 103/119 [1:24:21<13:24, 50.31s/it] 87%|████████▋ | 104/119 [1:24:41<10:18, 41.20s/it] 88%|████████▊ | 105/119 [1:25:19<09:22, 40.21s/it] 89%|████████▉ | 106/119 [1:26:16<09:50, 45.42s/it] 90%|████████▉ | 107/119 [1:27:00<08:59, 44.98s/it] 91%|█████████ | 108/119 [1:27:40<07:56, 43.35s/it] 92%|█████████▏| 109/119 [1:28:41<08:07, 48.70s/it] 92%|█████████▏| 110/119 [1:29:44<07:56, 52.99s/it]MLLM regions: {'head': [(100, 26, 300, 190)], 'ears': [(100, 26, 300, 190)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(100, 100, 300, 200)], 'body_proportions': [(100, 200, 300, 300)], 'distinctive_markings': [(100, 100, 300, 200)]}
+类别 Collie 树结构构建完成，包含 6 个区域
+处理类别: Saint Bernard
+MLLM reply bounding box: ['head: [226, 45, 398, 145]\nears: [190, 100, 226, 135], [362, 79, 398, 138]\ntail: [188, 170, 240, 215]\nfur_color_distribution: [105, 1, 418, 349]\nbody_proportions: [105, 1, 418, 349]\ndistinctive_markings: [105, 1, 418, 349]']
+MLLM regions: {'head': [(226, 45, 398, 145)], 'ears': [(190, 100, 226, 135), (362, 79, 398, 138)], 'tail': [(188, 170, 240, 215)], 'fur_color_distribution': [(105, 1, 418, 349)], 'body_proportions': [(105, 1, 418, 349)], 'distinctive_markings': [(105, 1, 418, 349)]}
+类别 Saint Bernard 树结构构建完成，包含 6 个区域
+处理类别: Blenheim Spaniel
+MLLM reply bounding box: ['head: [136, 42, 292, 277]\nears: [136, 108, 292, 232]\ntail: [200, 150, 270, 250]\nfur_color: [136, 42, 292, 277]\nbody_proportions: [136, 42, 292, 277]\ndistinctive_markings: [136, 42, 292, 277]']
+MLLM regions: {'head': [(136, 42, 292, 277)], 'ears': [(136, 108, 292, 232)], 'tail': [(200, 150, 270, 250)], 'fur_color': [(136, 42, 292, 277)], 'body_proportions': [(136, 42, 292, 277)], 'distinctive_markings': [(136, 42, 292, 277)]}
+类别 Blenheim Spaniel 树结构构建完成，包含 6 个区域
+处理类别: Lakeland Terrier
+MLLM reply bounding box: ['head: [160, 34, 320, 310]\nears: [185, 34, 310, 100]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [100, 100, 300, 300]\nbody_proportions: [100, 100, 300, 300]\ndistinctive_markings: [100, 100, 300, 300]']
+MLLM regions: {'head': [(160, 34, 320, 310)], 'ears': [(185, 34, 310, 100)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(100, 100, 300, 300)], 'body_proportions': [(100, 100, 300, 300)], 'distinctive_markings': [(100, 100, 300, 300)]}
+类别 Lakeland Terrier 树结构构建完成，包含 6 个区域
+处理类别: Bull Mastiff
+MLLM reply bounding box: ['head: [126, 30, 294, 180]\nears: [139, 35, 293, 90]\ntail: [288, 169, 399, 224]\nfur_color: [123, 150, 383, 364]\nbody_proportions: [123, 150, 383, 364]\ndistinctive_markings: [199, 175, 252, 260]']
+MLLM regions: {'head': [(126, 30, 294, 180)], 'ears': [(139, 35, 293, 90)], 'tail': [(288, 169, 399, 224)], 'fur_color': [(123, 150, 383, 364)], 'body_proportions': [(123, 150, 383, 364)], 'distinctive_markings': [(199, 175, 252, 260)]}
+类别 Bull Mastiff 树结构构建完成，包含 6 个区域
+处理类别: Newfoundland
+MLLM reply bounding box: ['head: [186, 88, 300, 219]\nears: [185, 90, 250, 150]\ntail: [290, 0, 440, 100]\nfur_color: [102, 0, 440, 270]\nbody_proportions: [102, 0, 440, 270]']
+MLLM regions: {'head': [(186, 88, 300, 219)], 'ears': [(185, 90, 250, 150)], 'tail': [(290, 0, 440, 100)], 'fur_color': [(102, 0, 440, 270)], 'body_proportions': [(102, 0, 440, 270)]}
+类别 Newfoundland 树结构构建完成，包含 5 个区域
+处理类别: Kelpie
+MLLM reply bounding box: ['head: [34, 78, 142, 195]\nears: [50, 40, 130, 90]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [100, 100, 200, 200]\nbody_proportions: [150, 200, 250, 300]']
+MLLM regions: {'head': [(34, 78, 142, 195)], 'ears': [(50, 40, 130, 90)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(100, 100, 200, 200)], 'body_proportions': [(150, 200, 250, 300)]}
+类别 Kelpie 树结构构建完成，包含 5 个区域
+处理类别: Malinois
+MLLM reply bounding box: ['head: [169, 100, 330, 265]\nears: [260, 18, 425, 170]\ntail: [350, 280, 499, 364]\nfur_color_distribution: [100, 150, 499, 364]\nbody_proportions: [100, 150, 499, 364]']
+MLLM regions: {'head': [(169, 100, 330, 265)], 'ears': [(260, 18, 425, 170)], 'tail': [(350, 280, 499, 364)], 'fur_color_distribution': [(100, 150, 499, 364)], 'body_proportions': [(100, 150, 499, 364)]}
+类别 Malinois 树结构构建完成，包含 5 个区域
+处理类别: West Highland White Terrier
+MLLM reply bounding box: ['head: [126, 110, 200, 190]\nears: [132, 117, 190, 150]\ntail: [176, 91, 230, 140]\nfur_color: [122, 135, 255, 270]\nbody_proportions: [119, 135, 255, 270]']
+MLLM regions: {'head': [(126, 110, 200, 190)], 'ears': [(132, 117, 190, 150)], 'tail': [(176, 91, 230, 140)], 'fur_color': [(122, 135, 255, 270)], 'body_proportions': [(119, 135, 255, 270)]}
+类别 West Highland White Terrier 树结构构建完成，包含 5 个区域
+处理类别: Sussex Spaniel
+MLLM reply bounding box: ['head: [34, 78, 142, 195]\nears: [50, 40, 130, 90]\ntail: [200, 150, 270, 250]']
+MLLM regions: {'head': [(34, 78, 142, 195)], 'ears': [(50, 40, 130, 90)], 'tail': [(200, 150, 270, 250)]}
+类别 Sussex Spaniel 树结构构建完成，包含 3 个区域
+处理类别: Boxer
+MLLM reply bounding box: ['head: [60, 100, 295, 300]\nears: [50, 69, 130, 140]\ntail: [200, 150, 270, 250]\nbody: [52, 190, 295, 490]\nfur_color: [60, 190, 295, 300]']
+MLLM regions: {'head': [(60, 100, 295, 300)], 'ears': [(50, 69, 130, 140)], 'tail': [(200, 150, 270, 250)], 'body': [(52, 190, 295, 490)], 'fur_color': [(60, 190, 295, 300)]}
+类别 Boxer 树结构构建完成，包含 5 个区域
+处理类别: Chow
+MLLM reply bounding box: ['head: [268, 189, 378, 270]\nears: [268, 200, 378, 270]\ntail: [350, 209, 471, 397]\nfur_color_distribution: [268, 189, 471, 402]\nbody_proportions: [268, 189, 471, 402]\ndistinctive_markings: [268, 189, 471, 402]']
+MLLM regions: {'head': [(268, 189, 378, 270)], 'ears': [(268, 200, 378, 270)], 'tail': [(350, 209, 471, 397)], 'fur_color_distribution': [(268, 189, 471, 402)], 'body_proportions': [(268, 189, 471, 402)], 'distinctive_markings': [(268, 189, 471, 402)]}
+类别 Chow 树结构构建完成，包含 6 个区域
+处理类别: Tibetan Terrier
+MLLM reply bounding box: ['head: [346, 135, 614, 462]\nears: [100, 55, 408, 590]\ntail: [58, 50, 200, 580]\nfur_color_distribution: [248, 440, 588, 728]\nbody_proportions: [100, 50, 610, 728]']
+MLLM regions: {'head': [(346, 135, 614, 462)], 'ears': [(100, 55, 408, 590)], 'tail': [(58, 50, 200, 580)], 'fur_color_distribution': [(248, 440, 588, 728)], 'body_proportions': [(100, 50, 610, 728)]}
+类别 Tibetan Terrier 树结构构建完成，包含 5 个区域
+处理类别: Golden Retriever
+MLLM reply bounding box: ['head: [100, 60, 220, 180]\nears: [150, 30, 260, 150]\ntail: [350, 130, 504, 336]\nfur_color: [0, 0, 504, 336]\nbody_proportions: [100, 200, 504, 336]']
+MLLM regions: {'head': [(100, 60, 220, 180)], 'ears': [(150, 30, 260, 150)], 'tail': [(350, 130, 500, 333)], 'fur_color': [(0, 0, 500, 333)], 'body_proportions': [(100, 200, 500, 333)]}
+类别 Golden Retriever 树结构构建完成，包含 5 个区域
+处理类别: Eskimo Dog
+MLLM reply bounding box: ['head: [166, 18, 316, 178]\nears: [166, 43, 218, 110], [270, 18, 316, 88]\ntail: [338, 139, 438, 238]\nfur_color_distribution: [100, 190, 480, 350]\nbody_proportions: [56, 180, 490, 350]\ndistinctive_markings: [198, 180, 300, 230]']
+MLLM regions: {'head': [(166, 18, 316, 178)], 'ears': [(166, 43, 218, 110), (270, 18, 316, 88)], 'tail': [(338, 139, 438, 238)], 'fur_color_distribution': [(100, 190, 480, 350)], 'body_proportions': [(56, 180, 490, 350)], 'distinctive_markings': [(198, 180, 300, 230)]}
+类别 Eskimo Dog 树结构构建完成，包含 6 个区域
+处理类别: Japanese Spaniel
+MLLM reply bounding box: ['head: [140, 36, 255, 120]\nears: [140, 36, 255, 120]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [50, 100, 250, 240]\nbody_proportions: [50, 100, 250, 240]\ndistinctive_markings: [100, 100, 200, 150]']
+MLLM regions: {'head': [(140, 36, 255, 120)], 'ears': [(140, 36, 255, 120)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(50, 100, 250, 240)], 'body_proportions': [(50, 100, 250, 240)], 'distinctive_markings': [(100, 100, 200, 150)]}
+类别 Japanese Spaniel 树结构构建完成，包含 6 个区域
+处理类别: Standard Poodle
+MLLM reply bounding box: ['head: [96, 82, 165, 140]\nears: [100, 100, 150, 140]\ntail: [300, 69, 400, 180]\nbody: [149, 10, 232, 140]']
+ 93%|█████████▎| 111/119 [1:30:23<06:31, 48.92s/it] 94%|█████████▍| 112/119 [1:31:04<05:24, 46.41s/it] 95%|█████████▍| 113/119 [1:31:51<04:39, 46.57s/it] 96%|█████████▌| 114/119 [1:32:36<03:50, 46.14s/it] 97%|█████████▋| 115/119 [1:33:13<02:53, 43.50s/it] 97%|█████████▋| 116/119 [1:34:06<02:18, 46.29s/it] 98%|█████████▊| 117/119 [1:34:56<01:34, 47.26s/it] 99%|█████████▉| 118/119 [1:35:42<00:47, 47.06s/it]100%|██████████| 119/119 [1:36:29<00:00, 47.09s/it]100%|██████████| 119/119 [1:36:29<00:00, 48.65s/it]
+MLLM regions: {'head': [(96, 82, 165, 140)], 'ears': [(100, 100, 150, 140)], 'tail': [(300, 69, 400, 180)], 'body': [(149, 10, 232, 140)]}
+类别 Standard Poodle 树结构构建完成，包含 4 个区域
+处理类别: Clumber
+MLLM reply bounding box: ['head: [196, 128, 250, 210]\nears: [200, 128, 245, 170]\ntail: [240, 120, 360, 180]\nfur_color: [195, 128, 360, 180]\nbody_proportions: [195, 128, 360, 180]']
+MLLM regions: {'head': [(196, 128, 250, 210)], 'ears': [(200, 128, 245, 170)], 'tail': [(240, 120, 360, 180)], 'fur_color': [(195, 128, 360, 180)], 'body_proportions': [(195, 128, 360, 180)]}
+类别 Clumber 树结构构建完成，包含 5 个区域
+处理类别: English Foxhound
+MLLM reply bounding box: ['head: [1, 16, 120, 130]\nears: [100, 78, 235, 240]\ntail: [200, 150, 270, 250]\nfur_color_distribution: [1, 16, 120, 130]\nbody_proportions: [1, 16, 120, 130]\ndistinctive_markings: [1, 16, 120, 130]']
+MLLM regions: {'head': [(1, 16, 120, 130)], 'ears': [(100, 78, 235, 240)], 'tail': [(200, 150, 270, 250)], 'fur_color_distribution': [(1, 16, 120, 130)], 'body_proportions': [(1, 16, 120, 130)], 'distinctive_markings': [(1, 16, 120, 130)]}
+类别 English Foxhound 树结构构建完成，包含 6 个区域
+处理类别: Leonberg
+MLLM reply bounding box: ['head: [86, 125, 266, 235]\nears: [100, 100, 150, 150]\ntail: [240, 119, 414, 220]\nfur_color: [100, 100, 414, 220]\nbody_proportions: [86, 125, 266, 235]\ndistinctive_markings: [240, 119, 414, 220]']
+MLLM regions: {'head': [(86, 125, 266, 235)], 'ears': [(100, 100, 150, 150)], 'tail': [(240, 119, 414, 220)], 'fur_color': [(100, 100, 414, 220)], 'body_proportions': [(86, 125, 266, 235)], 'distinctive_markings': [(240, 119, 414, 220)]}
+类别 Leonberg 树结构构建完成，包含 6 个区域
+处理类别: Whippet
+MLLM reply bounding box: ['head: [60, 90, 230, 240]\nears: [88, 93, 230, 175]\ntail: [20, 295, 100, 345]\nbody: [90, 265, 210, 504]\nfur_color: [100, 260, 200, 350]']
+MLLM regions: {'head': [(60, 90, 230, 240)], 'ears': [(88, 93, 230, 175)], 'tail': [(20, 295, 100, 345)], 'body': [(90, 265, 210, 500)], 'fur_color': [(100, 260, 200, 350)]}
+类别 Whippet 树结构构建完成，包含 5 个区域
+处理类别: Kerry Blue Terrier
+MLLM reply bounding box: ['head: [76, 10, 210, 150]\nears: [79, 10, 130, 150]\ntail: [360, 50, 525, 415]\nfur_color: [100, 100, 450, 390]\nbody_shape: [140, 100, 490, 390]\nneck_thickness: [140, 100, 490, 390]']
+MLLM regions: {'head': [(76, 10, 210, 150)], 'ears': [(79, 10, 130, 150)], 'tail': [(360, 50, 525, 415)], 'fur_color': [(100, 100, 450, 390)], 'body_shape': [(140, 100, 490, 390)], 'neck_thickness': [(140, 100, 490, 390)]}
+类别 Kerry Blue Terrier 树结构构建完成，包含 6 个区域
+处理类别: Curly-coater Retriever
+MLLM reply bounding box: ['head: [140, 16, 380, 220]\nears: [140, 16, 380, 220]\ntail: [350, 100, 644, 448]\nfur_color: [140, 16, 644, 448]\nbody_proportions: [140, 16, 644, 448]']
+MLLM regions: {'head': [(140, 16, 380, 220)], 'ears': [(140, 16, 380, 220)], 'tail': [(350, 100, 640, 448)], 'fur_color': [(140, 16, 640, 448)], 'body_proportions': [(140, 16, 640, 448)]}
+类别 Curly-coater Retriever 树结构构建完成，包含 5 个区域
+处理类别: Flat-coated Retriever
+MLLM reply bounding box: ['head: [200, 80, 360, 280]\nears: [390, 110, 560, 300]\ntail: [1200, 430, 1600, 750]\nfur_color: [200, 300, 1600, 1150]\nbody_shape: [340, 350, 1500, 800]\nlegs: [450, 650, 1380, 1150]']
+MLLM regions: {'head': [(200, 80, 360, 280)], 'ears': [(390, 110, 560, 300)], 'tail': [(1200, 430, 1600, 750)], 'fur_color': [(200, 300, 1600, 1150)], 'body_shape': [(340, 350, 1500, 800)], 'legs': [(450, 650, 1380, 1150)]}
+类别 Flat-coated Retriever 树结构构建完成，包含 6 个区域
+处理类别: Tibetan Mastiff
+MLLM reply bounding box: ['head: [106, 25, 240, 178]\nears: [105, 25, 240, 178]\ntail: [372, 10, 480, 150]\nfur_color: [105, 25, 480, 320]\nbody_proportions: [105, 25, 480, 320]']
+MLLM regions: {'head': [(106, 25, 240, 178)], 'ears': [(105, 25, 240, 178)], 'tail': [(372, 10, 480, 150)], 'fur_color': [(105, 25, 480, 320)], 'body_proportions': [(105, 25, 480, 320)]}
+类别 Tibetan Mastiff 树结构构建完成，包含 5 个区域
+知识库构建完成!
+树状知识库包含 119 个类别
+Traceback (most recent call last):
+  File "/data/yjx/MLLM/Try_dynamic/discovering.py", line 441, in <module>
+    # 构建知识库（包括全局知识库和树状知识库）
+  File "/data/yjx/MLLM/Try_dynamic/fast_slow_thinking_system.py", line 104, in build_knowledge_base
+    image_kb, text_kb, tree_kb = self.kb_builder.build_knowledge_base(
+  File "/data/yjx/MLLM/Try_dynamic/knowledge_base_builder.py", line 752, in build_knowledge_base
+    return image_kb, text_kb, tree_kb
+NameError: name 'image_kb' is not defined

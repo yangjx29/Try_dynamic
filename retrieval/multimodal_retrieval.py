@@ -5,8 +5,7 @@ parent_dir = os.path.dirname(current_dir)
 if parent_dir not in sys.path:
     sys.path.insert(0, parent_dir)
 
-# 直接导入UniFGVR目录下的utils模块
-sys.path.insert(0, '/data/yjx/MLLM/UniFGVR')
+sys.path.insert(0, '/data/yjx/MLLM/Try_dynamic')
 import numpy as np
 from PIL import Image
 import torch
@@ -113,6 +112,36 @@ class MultimodalRetrieval:
         norm = np.linalg.norm(feat) + 1e-12
         feat = feat / norm
         return feat  # 1D
+    
+    # 提取patch token特征
+    def extract_patch_features(self, image_path: str, patch_layer: int = 12) -> np.ndarray:
+        """
+        提取图像的patch-level特征
+        Args:
+            image_path: 图像路径
+            patch_layer: 选择输出哪一层的patch embedding (ViT层)
+        Returns:
+            np.ndarray, shape [num_patches, dim]
+        """
+        # print(f'image_path:{image_path}')
+        image = Image.open(image_path).convert("RGB")
+        inputs = self.clip_processor(images=image, return_tensors="pt").to(self.device)
+
+        with torch.no_grad():
+            vision_outputs = self.clip_model.vision_model(**inputs, output_hidden_states=True)
+            hidden_states = vision_outputs.hidden_states[patch_layer]  # [B, N+1, D]
+            patch_tokens = hidden_states[:, 1:, :]  # 去掉CLS token  [B, N, D_vit]
+            
+            # patch_feats = patch_tokens.squeeze(0).cpu().numpy()
+            # TODO 语义对其与CLS相同的映射层
+            projected_patches = self.clip_model.visual_projection(patch_tokens)
+            # 转为 NumPy 并归一化
+            patch_feats = projected_patches.squeeze(0).cpu().numpy()  # [N, D_proj]
+            patch_feats = patch_feats / (np.linalg.norm(patch_feats, axis=1, keepdims=True) + 1e-12)
+        # L2 normalization
+        # patch_feats = patch_feats / (np.linalg.norm(patch_feats, axis=1, keepdims=True) + 1e-12)
+        # print(f'patch_feats shape:{patch_feats.shape}')
+        return patch_feats
 
     # TODO 特征融合 考虑cross-attention
     def fuse_features(self, img_feat, text_feat):
@@ -260,7 +289,7 @@ class MultimodalRetrieval:
     #     # Find the category with highest similarity
     #     predicted_cat = max(similarities, key=similarities.get)
         
-        return predicted_cat
+        # return predicted_cat
 
     def fgvc_via_multimodal_retrieval(self, mllm_bot, query_image_path, gallery, cdv_captioner, superclass, use_rag=True,topk=1):
         """

@@ -8,7 +8,7 @@ if parent_dir not in sys.path:
     sys.path.insert(0, parent_dir)
 
 # 直接导入UniFGVR目录下的utils模块
-sys.path.insert(0, '/data/yjx/MLLM/UniFGVR')
+# sys.path.insert(0, '/data/yjx/MLLM/UniFGVR')
 from utils.util import encode_base64, prepare_qwen2_5_input, get_important_image_tokens, create_attention_mask
 
 import torch
@@ -283,7 +283,7 @@ class MLLMBot:
         with torch.no_grad():
             generated_ids = self.qwen2_5.generate(
                 **inputs,
-                max_new_tokens=512,
+                max_new_tokens=256,
                 # logits_processor=logits_processors
             )
         generated_ids_trimmed = [

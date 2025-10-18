@@ -177,7 +177,7 @@
       "m": 8
     },
     "Golden Retriever": {
-      "n": 12,
+      "n": 13,
       "m": 12
     },
     "Labrador Retriever": {
@@ -781,5 +781,5 @@
       "m": 1
     }
   },
-  "total_predictions": 1596
+  "total_predictions": 1597
 }

@@ -76,41 +76,24 @@ class SlowThinking:
             "additional_info_needed": "description of what additional information would help"
         }}"""
         
-        try:
-            reply, response = self.mllm_bot.describe_attribute(image, prompt)
-            if isinstance(response, list):
-                response = " ".join(response)
-            
-            # 解析JSON响应
-            try:
-                # 提取JSON部分
-                json_match = re.search(r'\{.*\}', response, re.DOTALL)
-                if json_match:
-                    json_str = json_match.group()
-                    analysis = json.loads(json_str)
-                else:
-                    # 如果无法解析JSON，使用默认值
-                    analysis = {
-                        "difficulty_reasons": ["Unable to parse response"],
-                        "key_regions": ["overall appearance", "distinctive features"],
-                        "additional_info_needed": "More detailed visual analysis needed"
-                    }
-            except json.JSONDecodeError:
-                print(f"json.JSONDecodeError")
-                analysis = {
-                    "difficulty_reasons": ["JSON parsing failed"],
-                    "key_regions": ["overall appearance", "distinctive features"],
-                    "additional_info_needed": "More detailed visual analysis needed"
-                }
-            
-            return analysis
-        except Exception as e:
-            print(f"困难点分析失败: {e}")
-            return {
-                "difficulty_reasons": [f"Analysis failed: {str(e)}"],
+        reply, response = self.mllm_bot.describe_attribute(image, prompt)
+        if isinstance(response, list):
+            response = " ".join(response)
+        
+        # 提取JSON部分
+        json_match = re.search(r'\{.*\}', response, re.DOTALL)
+        if json_match:
+            json_str = json_match.group()
+            analysis = json.loads(json_str)
+        else:
+            # 如果无法解析JSON，使用默认值
+            analysis = {
+                "difficulty_reasons": ["Unable to parse response"],
                 "key_regions": ["overall appearance", "distinctive features"],
                 "additional_info_needed": "More detailed visual analysis needed"
             }
+        
+        return analysis
     
     def extract_key_regions(self, query_image_path: str, key_regions: List[str]) -> List[str]:
         """
@@ -126,24 +109,33 @@ class SlowThinking:
         image = Image.open(query_image_path).convert("RGB")
         region_descriptions = []
         
-        for region in key_regions:
-            prompt = f"""Focus on the {region} in this image and provide a detailed description of its visual characteristics that would help distinguish this object from similar categories.
+        # for region in key_regions:
+        #     prompt = f"""Focus on the {region} in this image and provide a detailed description of its visual characteristics that would help distinguish this object from similar categories.
+        #     Be specific about:
+        #     - Color, texture, and patterns
+        #     - Shape and size    
+        #     - Unique or distinctive features
+        #     - Any variations or special characteristics
+
+        #     Provide a concise but informative description."""
+            
+        #     reply, description = self.mllm_bot.describe_attribute(image, prompt)
+        #     if isinstance(description, list):
+        #         description = " ".join(description)
+        #     region_descriptions.append(description)
+        prompt = f"""Focus on the {key_regions} of dog in the image and provide a detailed description of its visual characteristics that would help distinguish this object from similar categories.
             Be specific about:
             - Color, texture, and patterns
-            - Shape and size relative to the object
+            - Shape and size    
             - Unique or distinctive features
             - Any variations or special characteristics
 
             Provide a concise but informative description."""
             
-            try:
-                reply, description = self.mllm_bot.describe_attribute(image, prompt)
-                if isinstance(description, list):
-                    description = " ".join(description)
-                region_descriptions.append(description)
-            except Exception as e:
-                print(f"区域描述失败 {region}: {e}")
-                region_descriptions.append(f"Unable to describe {region}")
+        reply, description = self.mllm_bot.describe_attribute(image, prompt)
+        if isinstance(description, list):
+            description = " ".join(description)
+        region_descriptions.append(description)
         
         return region_descriptions
     
@@ -172,10 +164,6 @@ class SlowThinking:
         Region-specific descriptions:
         {region_info}
 
-        Difficulty analysis:
-        - Reasons: {', '.join(difficulty_analysis.get('difficulty_reasons', []))}
-        - Additional info needed: {difficulty_analysis.get('additional_info_needed', '')}
-
         Please provide a structured description that:
         1. Summarizes the overall appearance
         2. Highlights distinctive features from each key region
@@ -184,14 +172,10 @@ class SlowThinking:
 
         Format the output as a clear, structured description suitable for visual recognition."""
         
-        try:
-            reply, description = self.mllm_bot.describe_attribute(image, prompt)
-            if isinstance(description, list):
-                description = " ".join(description)
-            return description
-        except Exception as e:
-            print(f"结构化描述生成失败: {e}")
-            return f"Structured description generation failed: {str(e)}"
+        reply, description = self.mllm_bot.describe_attribute(image, prompt)
+        if isinstance(description, list):
+            description = " ".join(description)
+        return description
     
     def enhanced_retrieval(self, query_image_path: str, structured_description: str, 
                           top_k: int = 5) -> List[Tuple[str, float]]:
@@ -241,7 +225,7 @@ class SlowThinking:
             print(f"增强检索失败: {e}")
             return []
     
-    def multi_modal_retrieval(self, query_image_path: str, structured_description: str, 
+    def multi_modal_retrieval(self, query_image_path: str, structured_description: str,
                              top_k: int = 5) -> List[Tuple[str, float]]:
         """
         多模态检索：结合图像-图像和图像-文本检索
@@ -254,54 +238,55 @@ class SlowThinking:
         Returns:
             List[Tuple[str, float]]: 检索结果
         """
-        try:
-            # 1. 图像-图像检索
-            img_img_results = self.kb_builder.image_retrieval(query_image_path, top_k)
-            
-            # 2. 图像-文本检索（使用结构化描述）
-            img_feat = self.kb_builder.retrieval.extract_image_feat(query_image_path)
-            img_text_similarities = []
-            for category, text_feat in self.kb_builder.text_knowledge_base.items():
-                sim = np.dot(img_feat, text_feat)
-                img_text_similarities.append((category, sim))
-            img_text_similarities.sort(key=lambda x: x[1], reverse=True)
-            img_text_results = img_text_similarities[:top_k]
-            
-            # 3. 文本-文本检索（使用结构化描述）
-            text_feat = self.kb_builder.retrieval.extract_text_feat(structured_description)
-            text_text_similarities = []
-            for category, text_kb_feat in self.kb_builder.text_knowledge_base.items():
-                sim = np.dot(text_feat, text_kb_feat)
-                text_text_similarities.append((category, sim))
-            text_text_similarities.sort(key=lambda x: x[1], reverse=True)
-            text_text_results = text_text_similarities[:top_k]
-            
-            # 4. 融合三种检索结果
-            all_candidates = {}
-            
-            # 收集所有候选类别
-            for category, score in img_img_results:
-                all_candidates[category] = all_candidates.get(category, []) + [score * 0.4]  # 图像-图像权重
-            
-            for category, score in img_text_results:
-                all_candidates[category] = all_candidates.get(category, []) + [score * 0.3]  # 图像-文本权重
-            
-            for category, score in text_text_results:
-                all_candidates[category] = all_candidates.get(category, []) + [score * 0.3]  # 文本-文本权重
-            
-            # 计算融合分数（取最大值）
-            fused_results = []
-            for category, scores in all_candidates.items():
-                fused_score = max(scores)  # 使用最大值策略
-                fused_results.append((category, fused_score))
-            
-            # 排序并返回top-k
-            fused_results.sort(key=lambda x: x[1], reverse=True)
-            return fused_results[:top_k]
-            
-        except Exception as e:
-            print(f"多模态检索失败: {e}")
-            return []
+        # 1. 图像-图像检索
+        img_img_results = self.kb_builder.image_retrieval(query_image_path, top_k)
+        
+        # 2. 文本-图像检索（使用结构化描述）
+        text_feat = self.kb_builder.retrieval.extract_text_feat(structured_description)
+        # img_feat = self.kb_builder.retrieval.extract_image_feat(query_image_path)
+        # # 得到patch token
+        # patch_feat = self.kb_builder.retrieval.extract_patch_features(query_image_path)
+        # img_feat = self.kb_builder.caculate_image_feature_with_codebook(patch_feat)
+        # visual_proj_matrix = self.kb_builder.retrieval.clip_model.visual_projection.weight.T.detach().cpu().numpy()
+        # img_feat = img_feat @ visual_proj_matrix
+        text_img_similarities = []
+        for category, text_feat in self.kb_builder.image_knowledge_base.items():
+            sim = np.dot(text_feat, text_feat)
+            text_img_similarities.append((category, sim))
+        text_img_similarities.sort(key=lambda x: x[1], reverse=True)
+        img_text_results = text_img_similarities[:top_k]
+        
+        # 3. 文本-文本检索（使用结构化描述）
+        # text_feat = self.kb_builder.retrieval.extract_text_feat(structured_description)
+        text_text_similarities = []
+        for category, text_kb_feat in self.kb_builder.text_knowledge_base.items():
+            sim = np.dot(text_feat, text_kb_feat)
+            text_text_similarities.append((category, sim))
+        text_text_similarities.sort(key=lambda x: x[1], reverse=True)
+        text_text_results = text_text_similarities[:top_k]
+        
+        # 4. 融合三种检索结果
+        all_candidates = {}
+        
+        # 收集所有候选类别
+        for category, score in img_img_results:
+            all_candidates[category] = all_candidates.get(category, []) + [score * 0.4]  # 图像-图像权重
+        
+        for category, score in img_text_results:
+            all_candidates[category] = all_candidates.get(category, []) + [score * 0.3]  # 图像-文本权重
+        
+        for category, score in text_text_results:
+            all_candidates[category] = all_candidates.get(category, []) + [score * 0.3]  # 文本-文本权重
+        
+        # 计算融合分数（取最大值）
+        fused_results = []
+        for category, scores in all_candidates.items():
+            fused_score = max(scores)  # 使用最大值策略
+            fused_results.append((category, fused_score))
+        
+        # 排序并返回top-k
+        fused_results.sort(key=lambda x: x[1], reverse=True)
+        return fused_results[:top_k]
     
     def final_reasoning(self, query_image_path: str, enhanced_results: List[Tuple[str, float]],
                        structured_description: str) -> Tuple[str, float]:
@@ -501,7 +486,7 @@ class SlowThinking:
         
         # 3. 生成结构化描述
         structured_description = self.generate_structured_description(
-            query_image_path, region_descriptions, key_regions, difficulty_analysis
+            query_image_path, region_descriptions, key_regions, {}
         )
         print(f"步骤3: 结构化描述: {structured_description}...")
         
@@ -670,6 +655,188 @@ class SlowThinking:
         print(f"慢思考流程2完成: {selected_category}")
         return result
     
+
+    def slow_thinking_pipeline3(self, query_image_path, fast_result,
+                                top_k = 5,update_codebook = True) -> Dict:
+
+        import torch
+        import numpy as np
+        from PIL import Image
+        import json
+        import re
+        from collections import Counter
+        
+        
+        # 1. 分析困难点
+        # difficulty_analysis = self.analyze_difficulty(query_image_path, fast_result)
+        # print(f"步骤1:困难点分析: {difficulty_analysis}")
+        
+        # # 2. 提取关键区域特征
+        # key_regions = difficulty_analysis.get("key_regions", ["overall appearance"])
+        key_regions = ["overall appearance", "Head shape", "Color patterns", "Ear shape/positions", "Tail curl/position", "Fur texture", "Body proportion", "Muzzle length/shape"]
+        region_descriptions = self.extract_key_regions(query_image_path, key_regions)
+        print(f"步骤2:区域描述: {region_descriptions}")
+        
+        # 3. 生成结构化描述
+        structured_description = self.generate_structured_description(
+            query_image_path, region_descriptions, key_regions, {}
+        )
+        print(f"步骤3: 结构化描述: {structured_description}")
+        
+        # 4. 多模态检索
+        enhanced_results = self.multi_modal_retrieval(query_image_path, structured_description, top_k)
+        print(f"步骤4:多模态检索结果: {enhanced_results}")
+        predicted_category = enhanced_results[0][0]
+        confidence = enhanced_results[0][1]  # 使用检索得分作为置信度
+        print("步骤5: 最终推理...")
+        predicted_category, confidence, reasoning = self.final_reasoning(
+            query_image_path, enhanced_results, structured_description
+        )
+        
+        # 提取查询图像的patch特征
+        query_patch_features = self.kb_builder.retrieval.extract_patch_features(query_image_path)
+        
+        # 获取codebook中心
+        codebook_centers = np.array([center for center in self.kb_builder.codebook.values()])
+        
+        # 计算每个patch与codebook中心的相似度
+        # 归一化
+        query_patch_norm = query_patch_features / (np.linalg.norm(query_patch_features, axis=1, keepdims=True) + 1e-12)
+        codebook_norm = codebook_centers / (np.linalg.norm(codebook_centers, axis=1, keepdims=True) + 1e-12)
+        
+        # 计算相似度矩阵: (N, K)
+        similarity_matrix = query_patch_norm @ codebook_norm.T
+        
+        # 为每个patch找到最匹配的cluster
+        best_matches = np.argmax(similarity_matrix, axis=1)  # (N,)
+        best_scores = np.max(similarity_matrix, axis=1)  # (N,)
+        
+        # 统计每个cluster被匹配的次数和平均分数
+        cluster_counts = Counter(best_matches)
+        codebook_matches = []
+        for cluster_id, count in cluster_counts.most_common():
+            mask = (best_matches == cluster_id)
+            avg_score = np.mean(best_scores[mask])
+            codebook_matches.append({
+                "cluster_id": int(cluster_id),
+                "count": count,
+                "weight": avg_score
+            })
+        
+        print(f"   匹配到 {len(codebook_matches)} 个clusters")
+        
+        # 更新策略：基于置信度动态调整更新率
+        update_rate = 0.03  # 更新率
+        
+        for match in codebook_matches[:5]:  # 只更新top-5匹配的clusters
+            cluster_id = match["cluster_id"]
+            weight = match["weight"]
+            
+            if cluster_id in self.kb_builder.codebook:
+                old_center = self.kb_builder.codebook[cluster_id]
+                
+                # 计算属于该cluster的patch的平均特征
+                mask = (best_matches == cluster_id)
+                cluster_patches = query_patch_features[mask]
+                
+                if len(cluster_patches) > 0:
+                    new_feature = np.mean(cluster_patches, axis=0)
+                    
+                    # 平滑更新: new = (1-α) * old + α * new
+                    updated_center = (1 - update_rate * weight) * old_center + \
+                                        (update_rate * weight) * new_feature
+                    
+                    # L2归一化
+                    updated_center = updated_center / (np.linalg.norm(updated_center) + 1e-12)
+                    
+                    self.kb_builder.codebook[cluster_id] = updated_center
+
+        # 再根据置信度赋予权重更新图像知识库(更新幅度要小)
+        print("\n📍 Step 7: 更新图像知识库...")
+        if predicted_category in self.kb_builder.image_knowledge_base:
+            # 提取查询图像特征
+            query_img_feat = self.kb_builder.retrieval.extract_image_feat(query_image_path)
+            query_img_feat = query_img_feat / (np.linalg.norm(query_img_feat) + 1e-12)
+            
+            # 获取当前知识库中该类别的特征
+            old_img_feat = self.kb_builder.image_knowledge_base[predicted_category]
+            
+            # 基于置信度的动态更新率（比codebook更小）
+            if confidence >= 0.70:
+                img_update_rate = 0.01 * confidence  # 更小的更新率
+                
+                # 平滑更新图像知识库: new = (1-β) * old + β * new
+                updated_img_feat = (1 - img_update_rate) * old_img_feat + img_update_rate * query_img_feat
+                
+                # L2归一化
+                updated_img_feat = updated_img_feat / (np.linalg.norm(updated_img_feat) + 1e-12)
+                
+                # 更新知识库
+                self.kb_builder.image_knowledge_base[predicted_category] = updated_img_feat
+                
+                print(f"   ✅ 图像知识库已更新: {predicted_category} (rate={img_update_rate:.4f})")
+            else:
+                print(f"   ⏭️ 跳过图像知识库更新 (confidence={confidence:.3f}, threshold=0.70)")
+        
+        print(f"\n✅ 慢思考流程3完成: {predicted_category}")
+
+        return {
+            "predicted_category": predicted_category,
+            "confidence": confidence,
+        }
+
+    def slow_thinking_pipeline4(self, query_image_path, fast_result,
+                                top_k = 5,update_codebook = True) -> Dict:
+
+        import torch
+        import numpy as np
+        from PIL import Image
+        import json
+        import re
+        from collections import Counter
+        
+        fast_topk = fast_result.get('top_k_category', [])
+        key_regions = ["overall appearance", "Head shape", "Color patterns", "Ear shape/positions", "Tail curl/position", "Fur texture", "Body proportion", "Muzzle length/shape"]
+        region_descriptions = self.extract_key_regions(query_image_path, key_regions)
+        print(f"步骤1:区域描述: {region_descriptions}")
+        
+        # 3. 生成结构化描述
+        structured_description = self.generate_structured_description(
+            query_image_path, region_descriptions, key_regions, {}
+        )
+        print(f"步骤: 结构化描述: {structured_description}")
+        
+        # 4. 多模态检索
+        enhanced_results = self.multi_modal_retrieval(query_image_path, structured_description, top_k)
+        print(f"步骤4:多模态检索predicted_category: {enhanced_results}")
+        predicted_category = enhanced_results[0][0]
+        confidence = enhanced_results[0][1]  # 使用检索得分作为置信度
+        
+        predicted_category, confidence, reasoning = self.final_reasoning(
+            query_image_path, enhanced_results, structured_description
+        )
+        print(f"最终推理predicted_category:{predicted_category}")
+        
+        # 6. 统计更新 + 持续学习：基于最终预测进行自适应更新 置信标准：慢思考置信度>=0.75 或 增强检索Top1>=0.70，或与快思考高度一致
+        enhanced_top1_score = float((enhanced_results or [("", 0.0)])[0][1]) if enhanced_results else 0.0
+        fused_top1_prob = float(fast_result.get("fused_top1_prob", 0.0))
+        fused_margin = float(fast_result.get("fused_margin", 0.0))
+        fused_top1 = str(fast_result.get("fused_top1", "unknown"))
+        fast_slow_consistent = is_similar(fused_top1, predicted_category, threshold=0.5)
+        is_confident_for_stats = (
+            float(confidence) >= 0.75 or
+            enhanced_top1_score >= 0.70 or
+            (fused_top1_prob >= 0.80 and fused_margin >= 0.12) or
+            fast_slow_consistent
+        )
+        # 若可确信正确：m,n 均+1；否则仅 n+1
+        self.fast_thinking.update_stats(predicted_category, is_confident_for_stats)
+
+        return {
+            "predicted_category": predicted_category,
+            "confidence": confidence,
+        }
+
     def _select_from_candidates(self, image_path: str, candidates: List[str]) -> Tuple[str, float, str]:
         """
         让MLLM从候选类别中选择最可能的类别

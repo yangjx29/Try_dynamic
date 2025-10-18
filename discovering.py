@@ -29,10 +29,14 @@
    - 可解释性：提供推理过程
    - 可扩展性：支持不同数据集和模型
 """
-
+import sys
 from token import tok_name
 import torch 
 import os 
+# 当前项目路径（Try_dynamic）插入到 sys.path 最前面
+project_root = "/data/yjx/MLLM/Try_dynamic"
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
 import argparse 
 import json 
 from tqdm import tqdm  
@@ -419,7 +423,7 @@ if __name__ == "__main__":
     if args.mode == 'build_knowledge_base':
         """
         构建快慢思考系统的知识库
-        CUDA_VISIBLE_DEVICES=0 python discovering.py --mode=build_knowledge_base --config_file_env=./configs/env_machine.yml --config_file_expt=./configs/expts/dog120_all.yml --num_per_category=4 --knowledge_base_dir=/data/yjx/MLLM/Try_dynamic/experiments/dog120/knowledge_base 2>&1 | tee ./logs/build_knowledge_base_dog120.log
+        CUDA_VISIBLE_DEVICES=2 python discovering.py --mode=build_knowledge_base --config_file_env=./configs/env_machine.yml --config_file_expt=./configs/expts/dog120_all.yml --num_per_category=4 --knowledge_base_dir=/data/yjx/MLLM/Try_dynamic/experiments/dog120/knowledge_base_init 2>&1 | tee ./logs/build_knowledge_base_dog120_newimage.log
         """
         # 初始化快慢思考系统
         system = FastSlowThinkingSystem(
@@ -432,27 +436,34 @@ if __name__ == "__main__":
         # 加载训练样本
         data_discovery = DATA_DISCOVERY[cfg['dataset_name']](cfg, folder_suffix=expt_id_suffix)
         train_samples = defaultdict(list)
+        train_image_list = []
         # {"Chihuaha": "./datasets/dogs_120/images_discovery_all_3/000.Chihuaha_000000.jpg", "Poodle": "./datasets/dogs_120/images_discovery_all_3/001.Poodle_000000.jpg", ...}
         for name, path in data_discovery.subcat_to_sample.items():
             train_samples[name].extend(path)
+            for p in path:
+                train_image_list.append(path)
         # train_samples = data_discovery.subcat_to_sample
         
         print(f"构建知识库，包含 {len(train_samples)} 个类别, dog datasets:{len(DATA_STATS[cfg['dataset_name']]['class_names'])}")
+        print(f"all list: {train_image_list}")
+        # system.load_knowledge_base(args.knowledge_base_dir) # 初始化知识库用的
 
-        system.load_knowledge_base(args.knowledge_base_dir) # 初始化知识库用的
+        # 构建codebook
+        codebook = system.build_codebook(train_image_list, save_dir=args.knowledge_base_dir, num_clusters=20)
 
-        # 构建知识库（包括全局知识库和树状知识库）
-        image_kb, text_kb, tree_kb = system.build_knowledge_base(
+        # 构建知识库
+        image_kb, text_kb, image_kb_codebook = system.build_knowledge_base(
             train_samples, 
+            codebook,
             save_dir=args.knowledge_base_dir,
             augmentation=True,
-            build_tree=True
+            build_tree=False
         )
         
         print(f"知识库构建完成，保存到: {args.knowledge_base_dir}")
     elif args.mode == 'fastonly':
         """
-        CUDA_VISIBLE_DEVICES=3 python discovering.py --mode=fastonly --config_file_env=./configs/env_machine.yml --config_file_expt=./configs/expts/dog120_all.yml --test_data_dir=/data/yjx/MLLM/UniFGVR/datasets/dogs_120/images_discovery_all_1 --knowledge_base_dir=/data/yjx/MLLM/Try_dynamic/experiments/dog120/knowledge_base --results_out=./logs/fastonly_eval.json 2>&1 | tee ./logs/fastonly_newtrigger.log
+        CUDA_VISIBLE_DEVICES=2 python discovering.py --mode=fastonly --config_file_env=./configs/env_machine.yml --config_file_expt=./configs/expts/dog120_all.yml --test_data_dir=/data/yjx/MLLM/UniFGVR/datasets/dogs_120/images_discovery_all_10 --knowledge_base_dir=/data/yjx/MLLM/Try_dynamic/experiments/dog120/knowledge_base_init --results_out=./logs/fastonly_eval.json 2>&1 | tee ./logs/fastonly_1.log
         """
 
         # 初始化系统（仅用于加载组件），随后只用fast模块
@@ -464,7 +475,8 @@ if __name__ == "__main__":
         )
         # 加载知识库
         system.load_knowledge_base(args.knowledge_base_dir)
-
+        # 加载codebook
+        system.load_knowledge_codebook(args.knowledge_base_dir)
         # 构建测试样本
         test_samples = {}
         img_root = args.test_data_dir
@@ -534,7 +546,7 @@ if __name__ == "__main__":
         
     elif args.mode == 'fast_slow':
         """
-        CUDA_VISIBLE_DEVICES=3 python discovering.py --mode=fast_slow --config_file_env=./configs/env_machine.yml --config_file_expt=./configs/expts/dog120_all.yml --test_data_dir=/data/yjx/MLLM/Try_dynamic/datasets/dogs_120/images_discovery_all_1 --knowledge_base_dir=/data/yjx/MLLM/Try_dynamic/experiments/dog120/knowledge_base_init --results_out=./logs/fast_and_slow_eval.json 2>&1 | tee ./logs/fast_and_slow_newslow1_init.log
+        CUDA_VISIBLE_DEVICES=3 python discovering.py --mode=fast_slow --config_file_env=./configs/env_machine.yml --config_file_expt=./configs/expts/dog120_all.yml --test_data_dir=/data/yjx/MLLM/Try_dynamic/datasets/dogs_120/images_discovery_all_1 --knowledge_base_dir=/data/yjx/MLLM/Try_dynamic/experiments/dog120/knowledge_base_init --results_out=./logs/fast_and_slow_eval.json 2>&1 | tee ./logs/fast_and_slow_newslow1_codebook.log
         """
 
         # 初始化完整的快慢思考系统
@@ -546,7 +558,8 @@ if __name__ == "__main__":
         )
         # 加载知识库
         system.load_knowledge_base(args.knowledge_base_dir)
-
+        # 加载codebook
+        system.load_knowledge_codebook(args.knowledge_base_dir)
         # 构建测试样本
         test_samples = {}
         img_root = args.test_data_dir
@@ -570,8 +583,9 @@ if __name__ == "__main__":
         fast_only_correct = 0    # 仅快思考正确的数量
         slow_triggered = 0       # 触发慢思考的数量
         slow_triggered_correct = 0  # 触发慢思考且正确的数量
-        
-        for true_cat, paths in test_samples.items():
+        from tqdm import tqdm
+        for true_cat, paths in tqdm(test_samples.items(), desc="Processing fast and slow thinking"):
+        # for true_cat, paths in test_samples.items():
             for path in paths:
                 result = system.classify_single_image(path, use_slow_thinking=None, top_k=5)
                 
